@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { firm, u, stripBase, preview } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Tmavé písmo v hlavičce, když stránka začíná světlou sekcí */
+  paperHeader?: boolean;
+  ogImage?: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+const { title, description, paperHeader = false, ogImage, jsonLd, noindex = false } = Astro.props;
+const canonical = new URL(stripBase(Astro.url.pathname).replace(/\.html$/, '').replace(/\/$/, '') || '/', Astro.site).href;
+const og = new URL(ogImage ?? '/og.jpg', Astro.site).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://www.kovofrank.cz/#firma',
+  name: firm.name,
+  legalName: firm.legal,
+  url: 'https://www.kovofrank.cz/',
+  telephone: '+420602536359',
+  email: firm.email,
+  taxID: firm.dic,
+  image: 'https://www.kovofrank.cz/og.jpg',
+  areaServed: 'Brno',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: firm.street,
+    postalCode: firm.zip,
+    addressLocality: 'Brno',
+    addressCountry: 'CZ',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '07:00',
+    closes: '14:00',
+  },
+};
+const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+<!doctype html>
+<html lang="cs" class:list={[{ 'on-paper-header': paperHeader }]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || preview) && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#101214" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Kovovýroba Frank" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={u('/fonts/sofia-xc-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/sofia-sans-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline set:html={"document.documentElement.classList.add('js')"} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#obsah">Přejít na obsah</a>
+    <Header />
+    <main id="obsah"><slot /></main>
+    <Footer />
+  </body>
+</html>

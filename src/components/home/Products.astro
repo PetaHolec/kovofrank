@@ -1,0 +1,57 @@
+---
+import { u } from '../../lib/site';
+import Photo from '../Photo.astro';
+import { bySlug, productPhoto, categoryName } from '../../lib/catalog';
+/* Výběr výrobků do asymetrické kompozice na světlém podkladu. Fotky v nativním poměru, nikdy nad 800 px. */
+const picks = [
+  { slug: 'ocelova-snekova-hridel', span: 'a' },
+  { slug: 'kuzelova-redukce-mosaz', span: 'b', photo: 1 },
+  { slug: 'ozubena-kola', span: 'c' },
+  { slug: 'trapezovy-zavit-levy-d65-matice-a-sroub', span: 'd' },
+  { slug: 'soucastky-do-lekarskych-pristroju-pro-digitalni-davkovace-infuzni-pumpy', span: 'e' },
+  { slug: 'ocelove-upinaci-celisti', span: 'f' },
+];
+const items = picks.map((p) => ({ ...p, product: bySlug(p.slug)! }));
+---
+<section class="prod section on-paper" aria-labelledby="prod-h">
+  <div class="wrap">
+    <div class="prod__head">
+      <h2 id="prod-h">Díly z naší dílny</h2>
+      <p class="lead">Skutečné fotografie výrobků. Pravítko v záběru ukazuje velikost.</p>
+    </div>
+    <ul class="prod__grid">
+      {items.map(({ product, span, photo = 0 }) => (
+        <li class={`prod__item prod__item--${span}`}>
+          <a href={u(`/produkty#${product.slug}`)}>
+            <Photo src={productPhoto(product, photo)} alt={product.title} sizes="(max-width: 860px) 100vw, 40vw" />
+            <span class="prod__name">{product.title}</span>
+            <span class="prod__meta">{categoryName(product.category)}{product.material ? `, ${product.material}` : ''}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn--line" href={u('/produkty')}>Prohlédnout naše výrobky</a>
+  </div>
+</section>
+
+<style>
+  .prod__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+  .prod__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px) clamp(12px, 1.6vw, 24px); margin-bottom: clamp(40px, 5vw, 64px); }
+  .prod__item a { display: block; text-decoration: none; }
+  .prod__item :global(img) { width: 100%; max-width: 800px; }
+  .prod__item--a { grid-column: 1 / span 7; }
+  .prod__item--b { grid-column: 9 / span 4; align-self: end; }
+  .prod__item--c { grid-column: 2 / span 4; }
+  .prod__item--d { grid-column: 7 / span 6; margin-top: 12%; }
+  .prod__item--e { grid-column: 1 / span 5; }
+  .prod__item--f { grid-column: 7 / span 5; align-self: center; }
+  .prod__name { display: block; margin-top: 12px; font: 700 1.5rem/1.1 var(--display); }
+  .prod__item a:hover .prod__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .prod__meta { display: block; margin-top: 4px; font-size: .95rem; color: var(--text-2); }
+
+  @media (max-width: 860px) {
+    .prod__head { grid-template-columns: 1fr; }
+    .prod__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .prod__item { flex: 0 0 78%; scroll-snap-align: start; margin: 0 !important; }
+  }
+</style>

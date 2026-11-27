@@ -1,0 +1,409 @@
+[
+ {
+  "slug": "ctyrchody-zavit",
+  "title": "Čtyřchodý závit",
+  "caption": "Čtyřchodý závit a jeho výroba.",
+  "images": [
+   {
+    "file": "ctyrchody-zavit-1.jpg",
+    "title": "Čtyřchodý závit 1"
+   },
+   {
+    "file": "ctyrchody-zavit-2-1.jpg",
+    "title": "Čtyřchodý závit 2"
+   },
+   {
+    "file": "ctyrchody-zavit-2.jpg",
+    "title": "Čtyřchodý závit 3"
+   },
+   {
+    "file": "ctyrchody-zavit-3.jpg",
+    "title": "Čtyřchodý závit 4"
+   },
+   {
+    "file": "ctyrchody-zavit-4.jpg",
+    "title": "Čtyřchodý závit 5"
+   },
+   {
+    "file": "ctyrchody-zavit-5.jpg",
+    "title": "Čtyřchodý závit 6"
+   },
+   {
+    "file": "ctyrchody-zavit-a-vyroba-1.jpg",
+    "title": "Čtyřchodý závit 7"
+   },
+   {
+    "file": "ctyrchody-zavit-a-vyroba-2.jpg",
+    "title": "Čtyřchodý závit 8"
+   },
+   {
+    "file": "ctyrchody-zavit-a-vyroba-3.jpg",
+    "title": "Čtyřchodý závit 9"
+   },
+   {
+    "file": "ctyrchody-zavit-a-vyroba-5.jpg",
+    "title": "Čtyřchodý závit 10"
+   },
+   {
+    "file": "ctyrchody-zavit-a-vyroba-6.jpg",
+    "title": "Čtyřchodý závit 11"
+   }
+  ]
+ },
+ {
+  "slug": "dvouchoda-matice",
+  "title": "Dvouchodá matice",
+  "caption": "Matice s dvouchodým závitem.",
+  "images": [
+   {
+    "file": "dvouchoda-matice-1.jpg",
+    "title": "Dvouchodá matice 1"
+   },
+   {
+    "file": "dvouchoda-matice-2-1.jpg",
+    "title": "Dvouchodá matice 2"
+   }
+  ]
+ },
+ {
+  "slug": "forma",
+  "title": "Forma",
+  "caption": "Forma z naší výroby.",
+  "images": [
+   {
+    "file": "forma-1.jpg",
+    "title": "Forma 1"
+   }
+  ]
+ },
+ {
+  "slug": "redukce",
+  "title": "Redukce",
+  "caption": "Redukce z naší výroby.",
+  "images": [
+   {
+    "file": "redukce-1.jpg",
+    "title": "Redukce 1"
+   }
+  ]
+ },
+ {
+  "slug": "segmenty",
+  "title": "Segmenty",
+  "caption": "Segmenty z naší výroby.",
+  "images": [
+   {
+    "file": "segmenty-1.jpg",
+    "title": "Segmenty 1"
+   },
+   {
+    "file": "segmenty-2.jpg",
+    "title": "Segmenty 2"
+   }
+  ]
+ },
+ {
+  "slug": "chladice",
+  "title": "Chladiče",
+  "caption": "Chladiče z naší výroby.",
+  "images": [
+   {
+    "file": "chladice-1.jpg",
+    "title": "Chladiče 1"
+   }
+  ]
+ },
+ {
+  "slug": "naklapeci-trapezova-matice",
+  "title": "Naklápěcí trapézová matice",
+  "caption": "Trapézová matice v naklápěcím provedení.",
+  "images": [
+   {
+    "file": "naklapeci-trapezova-matice-1.jpg",
+    "title": "Naklápěcí trapézová matice 1"
+   },
+   {
+    "file": "naklapeci-trapezova-matice-2.jpg",
+    "title": "Naklápěcí trapézová matice 2"
+   }
+  ]
+ },
+ {
+  "slug": "sroub-2080-p40",
+  "title": "Šroub 20×80 P40",
+  "caption": "Šroub s označením 20×80 P40.",
+  "images": [
+   {
+    "file": "sroub-20x80-p40-1.jpg",
+    "title": "Šroub 20×80 P40 1"
+   }
+  ]
+ },
+ {
+  "slug": "trichody-plochy-zavit",
+  "title": "Tříchodý plochý závit",
+  "caption": "Postup při výrobě tříchodého plochého závitu.",
+  "images": [
+   {
+    "file": "trichody-plochy-zavit-1.jpg",
+    "title": "Výroba tříchodého plochého závitu 1"
+   },
+   {
+    "file": "trichody-plochy-zavit-2.jpg",
+    "title": "Výroba tříchodého plochého závitu 2"
+   },
+   {
+    "file": "trichody-plochy-zavit-3.jpg",
+    "title": "Výroba tříchodého plochého závitu 3"
+   }
+  ]
+ },
+ {
+  "slug": "tahlo-s-oblym-zavitem",
+  "title": "Táhlo s oblým závitem",
+  "caption": "Postup a jednotlivé obráběcí operace při výrobě táhla s oblým závitem.",
+  "images": [
+   {
+    "file": "vyroba-tahla-s-oblym-zavitem-1.jpg",
+    "title": "Výroba táhla s oblým závitem 1"
+   },
+   {
+    "file": "vyroba-tahla-s-oblym-zavitem-2.jpg",
+    "title": "Výroba táhla s oblým závitem 2"
+   },
+   {
+    "file": "vyroba-tahla-s-oblym-zavitem-3.jpg",
+    "title": "Výroba táhla s oblým závitem 3"
+   },
+   {
+    "file": "vyroba-tahla-s-oblym-zavitem-4.jpg",
+    "title": "Výroba táhla s oblým závitem 4"
+   },
+   {
+    "file": "vyroba-tahla-s-oblym-zavitem-5.jpg",
+    "title": "Výroba táhla s oblým závitem 5"
+   },
+   {
+    "file": "vyroba-tahla-s-oblym-zavitem-6.jpg",
+    "title": "Výroba táhla s oblým závitem 6"
+   },
+   {
+    "file": "vyroba-tahla-s-oblym-zavitem-7.jpg",
+    "title": "Výroba táhla s oblým závitem 7"
+   },
+   {
+    "file": "vyroba-tahla-s-oblym-zavitem-8.jpg",
+    "title": "Výroba táhla s oblým závitem 8"
+   }
+  ]
+ },
+ {
+  "slug": "dvouchody-zavit-d65-matice-a-sroub",
+  "title": "Dvouchodý závit d65, matice a šroub",
+  "caption": "Výroba levého dvouchodého trapézového závitu d65 mm, matice a šroubu,.",
+  "images": [
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-1.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 1"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-10.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 2"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-2.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 3"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-3.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 4"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-4.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 5"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-5.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 6"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-6.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 7"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-7.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 8"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-8.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 9"
+   },
+   {
+    "file": "dvouchody-trapezovy-zavit-levy-d65mm-9.jpg",
+    "title": "Výroba dvouchodého trapézového závitu d65 mm 10"
+   }
+  ]
+ },
+ {
+  "slug": "vyroba-ulozeni-pro-ventil",
+  "title": "Výroba uložení pro ventil",
+  "caption": "Frézování uložení pro montáž ventilu.",
+  "images": [
+   {
+    "file": "frezovani-ulozeni-pro-montaz-ventilu-1.jpg",
+    "title": "Frézování uložení pro montáž ventilu 1"
+   },
+   {
+    "file": "frezovani-ulozeni-pro-montaz-ventilu-2.jpg",
+    "title": "Frézování uložení pro montáž ventilu 2"
+   },
+   {
+    "file": "frezovani-ulozeni-pro-montaz-ventilu-3.jpg",
+    "title": "Frézování uložení pro montáž ventilu 3"
+   },
+   {
+    "file": "frezovani-ulozeni-pro-montaz-ventilu-4.jpg",
+    "title": "Frézování uložení pro montáž ventilu 4"
+   },
+   {
+    "file": "frezovani-ulozeni-pro-montaz-ventilu-5.jpg",
+    "title": "Frézování uložení pro montáž ventilu 5"
+   },
+   {
+    "file": "frezovani-ulozeni-pro-montaz-ventilu-6.jpg",
+    "title": "Frézování uložení pro montáž ventilu 6"
+   },
+   {
+    "file": "frezovani-ulozeni-pro-montaz-ventilu-7.jpg",
+    "title": "Frézování uložení pro montáž ventilu 7"
+   },
+   {
+    "file": "frezovani-ulozeni-pro-montaz-ventilu-8.jpg",
+    "title": "Frézování uložení pro montáž ventilu 8"
+   }
+  ]
+ },
+ {
+  "slug": "vyroba-ctyrchodeho-zavitu",
+  "title": "Výroba čtyřchodého závitu",
+  "caption": "Soustružení čtyřchodého závitu.",
+  "images": [
+   {
+    "file": "vyroba-ctyrchodeho-zavitu-1.jpg",
+    "title": "Výroba čtyřchodého závitu 1"
+   },
+   {
+    "file": "vyroba-ctyrchodeho-zavitu-2.jpg",
+    "title": "Výroba čtyřchodého závitu 2"
+   },
+   {
+    "file": "vyroba-ctyrchodeho-zavitu-3.jpg",
+    "title": "Výroba čtyřchodého závitu 3"
+   },
+   {
+    "file": "vyroba-ctyrchodeho-zavitu-4.jpg",
+    "title": "Výroba čtyřchodého závitu 4"
+   },
+   {
+    "file": "vyroba-ctyrchodeho-zavitu-5.jpg",
+    "title": "Výroba čtyřchodého závitu 5"
+   },
+   {
+    "file": "vyroba-ctyrchodeho-zavitu-6.jpg",
+    "title": "Výroba čtyřchodého závitu 6"
+   },
+   {
+    "file": "vyroba-ctyrchodeho-zavitu-7.jpg",
+    "title": "Výroba čtyřchodého závitu 7"
+   },
+   {
+    "file": "vyroba-ctyrchodeho-zavitu-8.jpg",
+    "title": "Výroba čtyřchodého závitu 8"
+   }
+  ]
+ },
+ {
+  "slug": "vyroba-dilu-inhalatoru",
+  "title": "Výroba dílu inhalátoru",
+  "caption": "Soustružení dílu inhalátoru z plastu.",
+  "images": [
+   {
+    "file": "vyroba-dilu-inhalatoru-1.jpg",
+    "title": "Výroba dílu inhalátoru z plastu 1"
+   },
+   {
+    "file": "vyroba-dilu-inhalatoru-2.jpg",
+    "title": "Výroba dílu inhalátoru z plastu 2"
+   },
+   {
+    "file": "vyroba-dilu-inhalatoru-3.jpg",
+    "title": "Výroba dílu inhalátoru z plastu 3"
+   }
+  ]
+ },
+ {
+  "slug": "vyroba-osazeni-pro-ulozeni-loziska-generatoru",
+  "title": "Výroba osazení pro uložení ložiska generátoru",
+  "caption": "Postup při výrobě osazení pro uložení ložiska generátoru.",
+  "images": [
+   {
+    "file": "vyroba-osazeni-pro-ulozeni-loziska-generatoru-1.jpg",
+    "title": "Výroba osazení pro uložení ložiska generátoru 1"
+   },
+   {
+    "file": "vyroba-osazeni-pro-ulozeni-loziska-generatoru-2.jpg",
+    "title": "Výroba osazení pro uložení ložiska generátoru 2"
+   },
+   {
+    "file": "vyroba-osazeni-pro-ulozeni-loziska-generatoru-3.jpg",
+    "title": "Výroba osazení pro uložení ložiska generátoru 3"
+   },
+   {
+    "file": "vyroba-osazeni-pro-ulozeni-loziska-generatoru-4.jpg",
+    "title": "Výroba osazení pro uložení ložiska generátoru 4"
+   }
+  ]
+ },
+ {
+  "slug": "vyroba-trichodeho-plocheho-zavitu",
+  "title": "Výroba tříchodého plochého závitu",
+  "caption": "Postup při výrobě tříchodého plochého závitu.",
+  "images": [
+   {
+    "file": "vyroba-trichody-plochy-zavit-1.jpg",
+    "title": "Výroba tříchodého plochého závitu 1"
+   },
+   {
+    "file": "vyroba-trichody-plochy-zavit-2.jpg",
+    "title": "Výroba tříchodého plochého závitu 2"
+   },
+   {
+    "file": "vyroba-trichody-plochy-zavit-3.jpg",
+    "title": "Výroba tříchodého plochého závitu 3"
+   },
+   {
+    "file": "vyroba-trichody-plochy-zavit-4.jpg",
+    "title": "Výroba tříchodého plochého závitu 4"
+   }
+  ]
+ },
+ {
+  "slug": "ulozeni-pro-montaz-ventilu",
+  "title": "Uložení pro montáž ventilu",
+  "caption": "Výroba uložení pro montáž ventilu.",
+  "images": [
+   {
+    "file": "vyroba-ulozeni-pro-montaz-ventilu-1.jpg",
+    "title": "Výroba uložení pro montáž ventilu 1"
+   },
+   {
+    "file": "vyroba-ulozeni-pro-montaz-ventilu-3.jpg",
+    "title": "Výroba uložení pro montáž ventilu 2"
+   },
+   {
+    "file": "vyroba-ulozeni-pro-montaz-ventilu-4.jpg",
+    "title": "Výroba uložení pro montáž ventilu 3"
+   }
+  ]
+ }
+]

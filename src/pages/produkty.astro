@@ -1,0 +1,273 @@
+---
+import { u } from '../lib/site';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import Showcase from '../components/Showcase.astro';
+import { products, categories, materialGroups, materialGroup, categoryName } from '../lib/catalog';
+
+const counts = Object.fromEntries(categories.map((c) => [c.key, products.filter((p) => p.category === c.key).length]));
+const mcounts = Object.fromEntries(materialGroups.map((g) => [g.key, products.filter((p) => materialGroup(p.material) === g.key).length]));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://www.kovofrank.cz/' },
+    { '@type': 'ListItem', position: 2, name: 'Výrobky', item: 'https://www.kovofrank.cz/produkty' },
+  ],
+};
+---
+<Base
+  title="Výrobky z kovu a plastu: hřídele, závity, přípravky | Kovovýroba Jiří Frank"
+  description="Hřídele, šrouby a matice, převody, pouzdra, segmenty, díly přístrojů, nástroje a přípravky. Fotografie výrobků z naší dílny v Brně."
+  paperHeader
+  jsonLd={jsonLd}
+>
+  <div class="on-paper cat-page">
+    <PageHead
+      title="Výrobky"
+      paper
+      lead="Vyrábíme obráběním kovů a dalších materiálů. Kusy i malé série, podle vašeho návrhu a požadavků. Atypické díly pro stroje a zařízení, funkční vzorky a přípravky pro výrobu a montáž. Opracováváme i odlitky."
+    />
+
+    <section class="wrap cat" aria-label="Katalog výrobků">
+      <form class="cat__filters" data-filters aria-label="Filtr výrobků">
+        <fieldset>
+          <legend>Typ dílu</legend>
+          <label><input type="radio" name="typ" value="" checked> Všechny výrobky <span class="num">{products.length}</span></label>
+          {categories.map((c) => (
+            <label><input type="radio" name="typ" value={c.key}> {c.name} <span class="num">{counts[c.key]}</span></label>
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend>Materiál</legend>
+          <label><input type="radio" name="material" value="" checked> Jakýkoli</label>
+          {materialGroups.map((g) => (
+            <label><input type="radio" name="material" value={g.key}> {g.name} <span class="num">{mcounts[g.key]}</span></label>
+          ))}
+          <p class="cat__note">Materiál uvádíme jen tam, kde je součástí názvu výrobku.</p>
+        </fieldset>
+      </form>
+
+      <div class="cat__main">
+        <p class="cat__count" aria-live="polite" data-count>{products.length} výrobků</p>
+        <ul class="cat__grid" data-grid>
+          {products.map((p) => {
+            const [w, h] = p.dims[0];
+            return (
+              <li class="card" id={p.slug} style={`--ar:${(w / h).toFixed(3)}`} data-typ={p.category} data-material={materialGroup(p.material) ?? ''}>
+                <a class="card__a" href={`#${p.slug}`} data-open={p.slug}>
+                  <Photo src={`products/${p.photos[0]}`} alt={p.title} sizes="(max-width: 860px) 50vw, 25vw" />
+                  <span class="card__t">{p.title}</span>
+                  <span class="card__m">
+                    {categoryName(p.category)}{p.material ? `, ${p.material}` : ''}
+                    {p.photos.length > 1 && <> · {p.photos.length} snímky</>}
+                  </span>
+                </a>
+                <template data-detail>
+                  {p.photos.map((f, i) => (
+                    <figure class="dlg__ph">
+                      <Photo src={`products/${f}`} alt={`${p.title}, snímek ${i + 1}`} sizes="(max-width: 860px) 100vw, 60vw" />
+                    </figure>
+                  ))}
+                </template>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="dlg" data-dialog aria-labelledby="dlg-t">
+    <div class="dlg__in">
+      <div class="dlg__photos" data-dlg-photos></div>
+      <div class="dlg__side">
+        <button type="button" class="dlg__close" data-close>Zavřít</button>
+        <h2 id="dlg-t" data-dlg-title></h2>
+        <dl class="dlg__meta">
+          <div><dt>Typ dílu</dt><dd data-dlg-typ></dd></div>
+          <div data-dlg-mat-row><dt>Materiál</dt><dd data-dlg-mat></dd></div>
+        </dl>
+        <a class="btn btn--cut" data-dlg-cta href={u('/poptavka')}>Poptat podobný výrobek</a>
+        <div class="dlg__nav">
+          <button type="button" class="link" data-prev>Předchozí výrobek</button>
+          <button type="button" class="link" data-next>Další výrobek</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <Showcase />
+  <CtaBlock title="Podobný díl?" text="Pošlete výkres nebo popište díl. Napište materiál a počet kusů. Poptávka je nezávazná." />
+</Base>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+  const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const count = document.querySelector('[data-count]')!;
+  const dlg = document.querySelector<HTMLDialogElement>('[data-dialog]')!;
+  const names: Record<string, string> = {};
+  form.querySelectorAll<HTMLInputElement>('input[name=typ]').forEach((i) => { names[i.value] = i.parentElement!.firstChild!.nextSibling?.textContent?.trim() ?? ''; });
+
+  const plural = (n: number) => (n === 1 ? 'výrobek' : n >= 2 && n <= 4 ? 'výrobky' : 'výrobků');
+  function apply(push = true) {
+    const fd = new FormData(form);
+    const typ = String(fd.get('typ') || '');
+    const mat = String(fd.get('material') || '');
+    let n = 0;
+    cards.forEach((c) => {
+      const ok = (!typ || c.dataset.typ === typ) && (!mat || c.dataset.material === mat);
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    count.textContent = `${n} ${plural(n)}`;
+    // nulové kombinace zneplatnit, aby nevznikl prázdný stav
+    form.querySelectorAll<HTMLInputElement>('input[name=material]').forEach((i) => {
+      if (!i.value) return;
+      const any = cards.some((c) => (!typ || c.dataset.typ === typ) && c.dataset.material === i.value);
+      i.disabled = !any;
+      i.parentElement!.classList.toggle('is-off', !any);
+    });
+    form.querySelectorAll<HTMLInputElement>('input[name=typ]').forEach((i) => {
+      if (!i.value) return;
+      const any = cards.some((c) => c.dataset.typ === i.value && (!mat || c.dataset.material === mat));
+      i.disabled = !any;
+      i.parentElement!.classList.toggle('is-off', !any);
+    });
+    if (push) {
+      const q = new URLSearchParams();
+      if (typ) q.set('typ', typ);
+      if (mat) q.set('material', mat);
+      history.replaceState(null, '', `${location.pathname}${q.toString() ? '?' + q : ''}${location.hash}`);
+    }
+  }
+  const qs = new URLSearchParams(location.search);
+  for (const k of ['typ', 'material']) {
+    const v = qs.get(k);
+    const el = v && form.querySelector<HTMLInputElement>(`input[name=${k}][value="${CSS.escape(v)}"]`);
+    if (el) el.checked = true;
+  }
+  form.addEventListener('change', () => apply());
+  apply(false);
+
+  // Detail výrobku v dialogu, odkaz přes #slug
+  let current: HTMLElement | null = null;
+  let opener: HTMLElement | null = null;
+  const visible = () => cards.filter((c) => !c.hidden);
+  function open(card: HTMLElement, fromHash = false) {
+    current = card;
+    const tpl = card.querySelector<HTMLTemplateElement>('template[data-detail]')!;
+    const box = dlg.querySelector('[data-dlg-photos]')!;
+    box.replaceChildren(tpl.content.cloneNode(true));
+    box.querySelectorAll('img').forEach((img) => img.setAttribute('loading', 'eager'));
+    const title = card.querySelector('.card__t')!.textContent!;
+    dlg.querySelector('[data-dlg-title]')!.textContent = title;
+    dlg.querySelector('[data-dlg-typ]')!.textContent = names[card.dataset.typ!] || '';
+    const meta = card.querySelector('.card__m')!.textContent!;
+    const mat = meta.includes(',') ? meta.split(',')[1].split('·')[0].trim() : '';
+    dlg.querySelector('[data-dlg-mat]')!.textContent = mat;
+    (dlg.querySelector('[data-dlg-mat-row]') as HTMLElement).hidden = !mat;
+    dlg.querySelector<HTMLAnchorElement>('[data-dlg-cta]')!.href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/poptavka?vyrobek=${encodeURIComponent(card.id)}`;
+    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('dlg-open'); }
+    if (!fromHash) history.pushState({ dlg: card.id }, '', `#${card.id}`);
+    else history.replaceState({ dlg: card.id }, '', `#${card.id}`);
+    dlg.querySelector<HTMLButtonElement>('[data-close]')!.focus();
+  }
+  function close(fromPop = false) {
+    if (!dlg.open) return;
+    dlg.close();
+    document.documentElement.classList.remove('dlg-open');
+    if (!fromPop) history.pushState(null, '', location.pathname + location.search);
+    (opener || current?.querySelector('a'))?.focus();
+  }
+  grid.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-open]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    opener = a;
+    open(a.closest('.card')!);
+  });
+  dlg.querySelector('[data-close]')!.addEventListener('click', () => close());
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  const step = (d: number) => {
+    const v = visible();
+    const i = current ? v.indexOf(current) : -1;
+    const next = v[(i + d + v.length) % v.length];
+    if (next) open(next, true);
+  };
+  dlg.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
+  dlg.querySelector('[data-next]')!.addEventListener('click', () => step(1));
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  window.addEventListener('popstate', () => {
+    const id = location.hash.slice(1);
+    const card = id && document.getElementById(id);
+    if (card && card.classList.contains('card')) open(card, true);
+    else close(true);
+  });
+  const initial = location.hash.slice(1);
+  const initCard = initial && document.getElementById(initial);
+  if (initCard && initCard.classList.contains('card')) open(initCard, true);
+</script>
+
+<style>
+  .cat-page { padding-bottom: var(--section); }
+  .cat { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(24px, 3vw, 56px); align-items: start; }
+  .cat__filters { position: sticky; top: 24px; display: grid; gap: 28px; }
+  .cat__filters fieldset { margin: 0; padding: 0; border: 0; }
+  .cat__filters legend { margin-bottom: 8px; font: 800 1.4rem/1.1 var(--display); }
+  .cat__filters label { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid #d6d5cf; cursor: pointer; }
+  .cat__filters label .num { margin-left: auto; color: var(--text-2); }
+  .cat__filters input { accent-color: var(--text); }
+  .cat__filters label:has(input:checked) { font-weight: 600; }
+  .cat__filters .is-off { opacity: .4; cursor: default; }
+  .cat__note { margin-top: 10px; font-size: .9rem; color: var(--text-2); }
+  .cat__count { margin-bottom: 16px; color: var(--text-2); }
+
+  /* Řádky stejné výšky bez ořezu fotek: flex podle poměru stran */
+  .cat__grid { display: flex; flex-wrap: wrap; gap: 28px 18px; }
+  .cat__grid::after { content: ''; flex: 999 1 0; }
+  .card { flex: var(--ar) 1 calc(var(--ar) * 230px); max-width: calc(var(--ar) * 330px); scroll-margin-top: 24px; }
+  .card[hidden] { display: none; }
+  .card__a { display: block; text-decoration: none; }
+  .card :global(img) { width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 2px; }
+  .card__t { display: block; margin-top: 8px; font: 700 1.2rem/1.1 var(--display); }
+  .card__a:hover .card__t, .card__a:focus-visible .card__t { text-decoration: underline; text-underline-offset: .15em; }
+  .card__m { display: block; margin-top: 2px; font-size: .88rem; color: var(--text-2); }
+
+  .dlg { width: min(1320px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 0; background: var(--paper); color: var(--text); }
+  .dlg::backdrop { background: rgb(16 18 20 / .82); }
+  :global(.dlg-open) { overflow: hidden; }
+  .dlg__in { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .dlg__photos { display: grid; gap: 12px; padding: 16px; max-height: calc(100dvh - 32px); overflow: auto; background: #e4e3dd; }
+  .dlg__photos :global(img) { width: 100%; max-width: 800px; margin-inline: auto; }
+  .dlg__side { position: relative; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 20px; }
+  .dlg__side h2 { font-size: clamp(2rem, 3vw, 3rem); padding-right: 64px; }
+  .dlg__close { position: absolute; top: 16px; right: 16px; min-height: 44px; padding: 0 14px; border: 0; background: var(--text); color: var(--paper); cursor: pointer; font: 700 1.05rem/1 var(--display); }
+  .dlg__meta { margin: 0; border-top: 1px solid #d6d5cf; }
+  .dlg__meta div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #d6d5cf; }
+  .dlg__meta dt { color: var(--text-2); }
+  .dlg__meta dd { margin: 0; text-align: right; }
+  .dlg__meta div[hidden] { display: none; }
+  .dlg__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; }
+  .dlg__nav button { background: none; border: 0; padding: 8px 0; cursor: pointer; }
+
+  @media (max-width: 960px) {
+    .cat { grid-template-columns: 1fr; }
+    .cat__filters { position: static; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 860px) {
+    .cat__filters { grid-template-columns: 1fr; gap: 16px; }
+    .card { flex-basis: calc(var(--ar) * 120px); }
+    .dlg { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; }
+    .dlg__in { grid-template-columns: 1fr; height: 100%; overflow: auto; }
+    .dlg__photos { max-height: none; overflow: visible; }
+    .dlg__side { order: -1; }
+  }
+</style>

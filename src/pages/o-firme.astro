@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+const milestones = [
+  { y: '23 let před založením', t: 'Výrobní praxe v prototypové dílně Zbrojovky Brno. Firma na těchto 23 let navazuje.' },
+  { y: '1992', t: 'Zápis v živnostenském rejstříku Magistrátu města Brna.' },
+  { y: '1995', t: 'Certifikát na soustružení.' },
+  { y: '1996', t: 'Vznik firmy.' },
+  { y: '1997', t: 'Začátek vývoje, výroby a modernizace sortimentu dentálních implantátů včetně příslušenství a nástrojů.' },
+];
+---
+<Base
+  title="O firmě: od roku 1996, navazujeme na Zbrojovku Brno | Kovovýroba Jiří Frank"
+  description="Firma vznikla v roce 1996 a navázala na 23letou praxi v prototypové dílně Zbrojovky Brno. Soustružení, frézování, dentální implantáty."
+>
+  <PageHead title="Navazujeme na 23 let v prototypové dílně Zbrojovky Brno">
+    <div class="of__intro">
+      <p class="lead">Kovovýroba Jiří Frank vznikla v roce 1996. Navázala na 23letou výrobní praxi v prototypové dílně Zbrojovky Brno. Prototyp nemá hotový postup. Postup vzniká s dílem.</p>
+      <p>Vyrábíme součásti a výrobky obráběním kovů a dalších materiálů, především soustružením a frézováním. Díky dlouholetým zkušenostem děláme součásti běžných rozměrů i miniaturní. Naše součásti míří do lékařství, montáže strojů, automobilového a leteckého průmyslu. Vývojové části dodáváme do vývojových programů tuzemských i zahraničních firem.</p>
+    </div>
+  </PageHead>
+
+  <section class="section on-paper" aria-labelledby="of-time">
+    <div class="wrap of__time">
+      <h2 id="of-time">Milníky</h2>
+      <ol>
+        {milestones.map((m) => (
+          <li><span class="num of__y">{m.y}</span><p>{m.t}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="of-approach">
+    <div class="wrap of__split">
+      <figure>
+        <Photo src="gallery/naklapeci-trapezova-matice-2.jpg" alt="Ruka drží za obrobkem na soustruhu destičku s rozměry nakreslenými fixou" sizes="(max-width: 860px) 100vw, 50vw" />
+        <figcaption class="caption">Naklápěcí trapézová matice při výrobě.</figcaption>
+      </figure>
+      <div>
+        <h2 id="of-approach">Podle vašeho návrhu a požadavků</h2>
+        <p class="lead">Vyrábíme podle návrhu a požadavků zákazníka, kusově i v malých sériích. Když návrh ještě není hotový, pomůžeme s vývojem součásti nebo výrobku.</p>
+        <p>Rádi řešíme nové věci. Vyrábíme atypické díly pro stroje a zařízení. Když díl potřebuje vlastní upnutí nebo kontrolu, navrhneme a vyrobíme pomocný přípravek, speciální nářadí nebo měřicí pomůcku.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-ink-2" aria-labelledby="of-cert">
+    <div class="wrap">
+      <h2 id="of-cert" class="of__h">Certifikát na soustružení</h2>
+      <p class="lead of__certlead">Od roku 1995 držíme evropský certifikát na soustružení.</p>
+      <ul class="of__certs">
+        <li><button type="button" class="of__zoom" data-zoom aria-label="Zvětšit: Diplom Stichting Opleidingen Metaal, Diploma Vocational Training, obor Turning"><Photo src="site/certif3.jpg" alt="Diplom Stichting Opleidingen Metaal, Diploma Vocational Training, obor Turning" sizes="294px" /><span class="of__zoomhint" aria-hidden="true">Zvětšit</span></button><p class="caption">Diplom nizozemské Stichting Opleidingen Metaal (SOM), Diploma Vocational Training, obor soustružení, Červený Kostelec 1995</p></li>
+        <li><button type="button" class="of__zoom" data-zoom aria-label="Zvětšit: Výpis známek ze zkoušky v oboru Turning"><Photo src="site/certif1.jpg" alt="Výpis známek ze zkoušky v oboru Turning" sizes="294px" /><span class="of__zoomhint" aria-hidden="true">Zvětšit</span></button><p class="caption">Výpis známek, hodnocení obrobku (Workpiece): 8</p></li>
+        <li><button type="button" class="of__zoom" data-zoom aria-label="Zvětšit: Diplom školy odborného výcviku, obor soustružení"><Photo src="site/certif2.jpg" alt="Diplom školy odborného výcviku, obor soustružení" sizes="294px" /><span class="of__zoomhint" aria-hidden="true">Zvětšit</span></button><p class="caption">Diplom školy odborného výcviku</p></li>
+      </ul>
+      <dialog class="of__lb" data-zoom-dialog aria-label="Zvětšený certifikát">
+        <figure><img data-zoom-img alt="" /><figcaption class="caption" data-zoom-cap></figcaption></figure>
+        <div class="of__lbbar">
+          <button type="button" class="btn btn--line" data-zoom-prev>Předchozí</button>
+          <button type="button" class="btn btn--line" data-zoom-close autofocus>Zavřít</button>
+          <button type="button" class="btn btn--line" data-zoom-next>Další</button>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="section on-paper" aria-labelledby="of-dent">
+    <div class="wrap of__split">
+      <div>
+        <h2 id="of-dent">Dentální implantáty</h2>
+        <p class="lead">Od roku 1997 vyvíjíme, vyrábíme a modernizujeme sortiment dentálních implantátů včetně příslušenství a nástrojů.</p>
+        <p>ES certifikát č. <span class="num">12 0118 QS/NB</span>, Institut pro testování a certifikaci a.s. Zlín. Registrace u MZ ČR. Oprávnění vyrábět a distribuovat v rámci EU.</p>
+        <a class="link" href="http://www.dental-implantat-frank.cz/" rel="noopener">Otevřít web dental-implantat-frank.cz</a>
+      </div>
+      <figure><Photo src="site/dentalni-implantaty.jpg" alt="Dentální implantáty Frank" sizes="294px" /></figure>
+    </div>
+  </section>
+  <CtaBlock />
+</Base>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-zoom-dialog]');
+  if (dlg) {
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-zoom]')];
+    const img = dlg.querySelector<HTMLImageElement>('[data-zoom-img]')!;
+    const cap = dlg.querySelector('[data-zoom-cap]')!;
+    let i = 0, opener: HTMLElement | null = null;
+    const show = (n: number) => {
+      i = (n + btns.length) % btns.length;
+      const src = btns[i].querySelector('img')!;
+      img.src = src.currentSrc || src.src;
+      img.alt = src.alt;
+      cap.textContent = btns[i].nextElementSibling?.textContent ?? '';
+    };
+    btns.forEach((b, n) => b.addEventListener('click', () => { opener = b; show(n); dlg.showModal(); }));
+    dlg.querySelector('[data-zoom-prev]')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('[data-zoom-next]')!.addEventListener('click', () => show(i + 1));
+    dlg.querySelector('[data-zoom-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+    dlg.addEventListener('close', () => opener?.focus());
+  }
+</script>
+
+<style>
+  .of__intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 72px); margin-top: clamp(24px, 3vw, 48px); }
+  .of__intro p:not(.lead) { color: var(--muted); }
+  .of__time { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
+  .of__time ol { border-top: 1px solid #cfcec8; }
+  .of__time li { display: grid; grid-template-columns: minmax(10rem, 3fr) 7fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #cfcec8; align-items: baseline; }
+  .of__y { font-size: clamp(1.5rem, 2.4vw, 2.4rem); color: var(--cut-text); }
+  .of__split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 96px); align-items: center; }
+  .of__split h2 { margin-bottom: 20px; }
+  .of__split :global(img) { width: 100%; max-width: 800px; }
+  .of__split .lead { margin-bottom: 16px; }
+  .of__h { margin-bottom: 16px; }
+  .of__certlead { margin-bottom: 40px; }
+  .of__certs { display: grid; grid-template-columns: repeat(3, minmax(0, 294px)); gap: 32px; align-items: start; }
+  .of__certs :global(img) { width: 100%; }
+  .of__zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .of__zoomhint { position: absolute; right: 0; bottom: 0; padding: 6px 10px; background: var(--ink); color: var(--on-ink); font: 700 1rem/1 var(--display); opacity: 0; transition: opacity .15s linear; }
+  .of__zoom:hover .of__zoomhint, .of__zoom:focus-visible .of__zoomhint { opacity: 1; }
+  .of__lb { width: min(900px, 100vw - 24px); max-width: none; max-height: none; padding: 16px; border: 0; background: var(--ink); color: var(--on-ink); }
+  .of__lb::backdrop { background: rgb(0 0 0 / .85); }
+  .of__lb figure { margin: 0; }
+  .of__lb img { display: block; width: auto; height: calc(100dvh - 190px); max-width: 100%; object-fit: contain; margin-inline: auto; background: #fff; }
+  .of__lb figcaption { margin-top: 10px; text-align: center; }
+  .of__lbbar { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+  .of__lbbar .btn { width: auto; min-height: 44px; font-size: 1.05rem; }
+  @media (max-width: 860px) {
+    .of__intro, .of__time, .of__split { grid-template-columns: 1fr; }
+    .of__time li { grid-template-columns: 1fr; gap: 4px; }
+    .of__certs { grid-template-columns: 1fr 1fr; }
+  }
+</style>

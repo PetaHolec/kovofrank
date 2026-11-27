@@ -1,0 +1,90 @@
+---
+import { nav, firm, u, stripBase } from '../lib/site';
+const path = stripBase(Astro.url.pathname).replace(/\.html$/, '').replace(/\/$/, '') || '/';
+---
+<header class="hdr" data-header>
+  <div class="wrap hdr__in">
+    <a href={u('/')} class="brand" aria-label="Kovovýroba Frank, úvodní stránka">
+      <span class="brand__name">Frank</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Hlavní navigace">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={u(n.href)} aria-current={path === n.href || path.startsWith(n.href + '/') ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a class="nav__tel num" href={firm.phoneHref}>{firm.phone}</a>
+    </nav>
+    <a href={u('/poptavka')} class="btn btn--cut hdr__cta">Poptat výrobu</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-burger>Menu</button>
+  </div>
+</header>
+
+<div class="mobile-bar" aria-label="Rychlý kontakt" hidden={path === '/poptavka' || undefined}>
+  <a class="mobile-bar__tel num" href={firm.phoneHref}>{firm.phone}</a>
+  <a class="mobile-bar__cta" href={u('/poptavka')}>Poptat výrobu</a>
+</div>
+
+<script>
+  const b = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const n = document.getElementById('nav');
+  b?.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Zavřít' : 'Menu';
+    n?.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && b?.getAttribute('aria-expanded') === 'true') b.click(); });
+</script>
+
+<style>
+  .hdr { position: absolute; inset: 0 0 auto; z-index: 20; }
+  .hdr__in { display: flex; align-items: center; gap: 28px; min-height: var(--header-h); padding-block: 14px; }
+  .brand { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; margin-right: auto; }
+  .brand__name { font: 900 2.1rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav ul { display: flex; gap: 24px; }
+  .nav a { text-decoration: none; font-size: 1rem; }
+  .nav li a { padding-block: 8px; border-bottom: 2px solid transparent; transition: border-color .15s linear; }
+  .nav li a:hover { border-color: var(--steel); }
+  .nav li a[aria-current='page'] { border-color: var(--cut); }
+  .nav__tel { display: none; }
+  .hdr__cta { min-height: 44px; padding: 8px 18px; font-size: 1.15rem; --chamfer: 10px; width: auto; }
+  .burger { display: none; min-height: 44px; padding: 8px 14px; background: var(--ink-3); border: 0; cursor: pointer; font: 700 1.15rem/1 var(--display); }
+
+  .mobile-bar { display: none; }
+
+  :global(.on-paper-header) .hdr { color: var(--text); }
+  :global(.on-paper-header) .burger { background: var(--text); color: var(--paper); }
+
+  @media (max-width: 1040px) {
+    .nav ul { gap: 16px; }
+  }
+  @media (max-width: 860px) {
+    .hdr__cta { display: none; }
+    .burger { display: block; }
+    .nav {
+      position: fixed; inset: 0; z-index: -1; display: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: 28px;
+      padding: 88px var(--gutter) 96px; background: var(--ink); color: var(--on-ink);
+    }
+    .nav.is-open { display: flex; }
+    .nav ul { flex-direction: column; gap: 6px; }
+    .nav li a { display: block; font: 800 3rem/1.1 var(--display); border: 0; }
+    .nav li a[aria-current='page'] { color: var(--cut); }
+    .nav__tel { display: block; font-size: 1.4rem; }
+    :global(.menu-open) { overflow: hidden; }
+    :global(.menu-open) .hdr { position: fixed; color: var(--on-ink); }
+    :global(.menu-open) .burger { background: var(--ink-3); color: var(--on-ink); }
+
+    .mobile-bar {
+      position: fixed; inset: auto 0 0; z-index: 15; display: grid; grid-template-columns: 1fr 1.25fr; background: var(--ink);
+      border-top: 1px solid var(--ink-3); padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mobile-bar a { display: flex; align-items: center; justify-content: center; min-height: 54px; text-decoration: none; }
+    .mobile-bar__tel { font-size: 1.1rem; color: var(--on-ink); }
+    .mobile-bar__cta { background: var(--cut); color: var(--ink); font: 700 1.3rem/1 var(--display); }
+    :global(body) { padding-bottom: 54px; }
+    .mobile-bar[hidden] { display: none; }
+  }
+</style>

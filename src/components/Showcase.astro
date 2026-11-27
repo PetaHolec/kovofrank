@@ -1,0 +1,112 @@
+---
+import { u } from '../lib/site';
+import Photo from './Photo.astro';
+/* Scroll prezentace vybraných dílů: hotový výrobek a pak fotky z výroby.
+   Fotka vlevo drží na místě, kroky vpravo ji přepínají a přibližují detail. */
+const shows = [
+  {
+    id: 'zavit-d65',
+    title: 'Dvouchodý trapézový závit d65',
+    steps: [
+      { src: 'products/dvouchody-trapezovy-zavit-levy-d65mm-matice-se-sroubem.jpg', zoom: 1, text: 'Hotová matice a šroub. Levý dvouchodý trapézový závit d 65 mm.' },
+      { src: 'gallery/dvouchody-trapezovy-zavit-levy-d65mm-3.jpg', zoom: 1.12, text: 'Na soustruhu: osazení dílu, kolem nože třísky a mlha chladicí kapaliny.' },
+      { src: 'gallery/dvouchody-trapezovy-zavit-levy-d65mm-7.jpg', zoom: 1.12, text: 'Díl upnutý na soustruhu během výroby závitu.' },
+      { src: 'gallery/dvouchody-trapezovy-zavit-levy-d65mm-1.jpg', zoom: 1, text: 'Matice na šroubu.' },
+    ],
+    vyrobek: 'trapezovy-zavit-levy-d65-matice-a-sroub',
+    series: u('/fotogalerie#dvouchody-zavit-d65-matice-a-sroub'),
+  },
+  {
+    id: 'tahlo',
+    title: 'Táhlo s oblým závitem',
+    steps: [
+      { src: 'products/tahlo-s-oblym-zavitem-1.jpg', zoom: 1, text: 'Hotová táhla s oblým závitem a maticemi.' },
+      { src: 'gallery/vyroba-tahla-s-oblym-zavitem-1.jpg', zoom: 1.1, text: 'Na soustruhu: první operace na táhle.' },
+      { src: 'gallery/vyroba-tahla-s-oblym-zavitem-4.jpg', zoom: 1.1, text: 'Na frézce: další operace na táhle.' },
+      { src: 'gallery/vyroba-tahla-s-oblym-zavitem-8.jpg', zoom: 1.1, text: 'Další obráběcí operace podle postupu výroby.' },
+    ],
+    vyrobek: 'tahlo-s-oblym-zavitem',
+    series: u('/fotogalerie#tahlo-s-oblym-zavitem'),
+  },
+];
+---
+<section class="show" aria-labelledby="show-h">
+  <div class="wrap">
+    <h2 id="show-h" class="show__h">Jak se díl vyrábí</h2>
+  </div>
+  {shows.map((s) => (
+    <article class="show__item" data-show aria-labelledby={`show-${s.id}`}>
+      <div class="wrap show__in">
+        <div class="show__stage" aria-hidden="true">
+          {s.steps.map((st, i) => (
+            <div class="show__img" data-i={i} data-on={i === 0 ? '' : undefined} style={`--z:${st.zoom}`}>
+              <Photo src={st.src} alt="" sizes="(max-width: 860px) 100vw, 55vw" />
+            </div>
+          ))}
+        </div>
+        <div class="show__text">
+          <h3 id={`show-${s.id}`}>{s.title}</h3>
+          <ol>
+            {s.steps.map((st, i) => (
+              <li data-step={i}>
+                <figure class="show__mobile"><Photo src={st.src} alt="" sizes="100vw" /></figure>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div class="show__cta">
+            <a class="btn btn--cut" href={u(`/poptavka?vyrobek=${s.vyrobek}`)}>Poptat podobný výrobek</a>
+            <a class="link" href={s.series}>Celý postup ve fotogalerii</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-show]').forEach((show) => {
+    const imgs = [...show.querySelectorAll<HTMLElement>('.show__img')];
+    const steps = [...show.querySelectorAll<HTMLElement>('[data-step]')];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const i = Number((e.target as HTMLElement).dataset.step);
+        imgs.forEach((im, j) => im.toggleAttribute('data-on', i === j));
+        steps.forEach((st, j) => st.toggleAttribute('data-active', i === j));
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => io.observe(s));
+  });
+</script>
+
+<style>
+  .show { background: var(--ink); padding-block: var(--section); }
+  .show__h { margin-bottom: clamp(32px, 4vw, 64px); }
+  .show__item + .show__item { margin-top: clamp(56px, 8vw, 128px); }
+  .show__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); }
+  .show__stage { position: sticky; top: 10vh; height: 80vh; max-height: 640px; overflow: hidden; background: var(--ink-2); }
+  .show__img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s linear; }
+  .show__img[data-on] { opacity: 1; }
+  .show__img :global(img) { width: 100%; height: 100%; object-fit: contain; transform: scale(1); transition: transform 1.2s var(--ease); }
+  .show__img[data-on] :global(img) { transform: scale(var(--z)); }
+  .show__text h3 { font-size: clamp(2.2rem, 4vw, 4rem); margin-bottom: 24px; }
+  .show__text ol { counter-reset: s; }
+  .show__text li { counter-increment: s; display: flex; align-items: center; min-height: 52vh; border-top: 1px solid var(--ink-3); color: var(--muted); transition: color .3s linear; }
+  .show__text li::before { content: counter(s); margin-right: 18px; font-family: var(--num); font-size: 1.2rem; color: var(--steel); }
+  .show__text li[data-active] { color: var(--on-ink); }
+  .show__text li[data-active]::before { color: var(--cut); }
+  .show__text li p { font-size: 1.3rem; }
+  .show__mobile { display: none; }
+  .show__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 28px; border-top: 1px solid var(--ink-3); }
+  @media (max-width: 860px) {
+    .show__in { grid-template-columns: 1fr; }
+    .show__stage { display: none; }
+    .show__mobile { display: block; margin-bottom: 12px; }
+    .show__text li { display: block; min-height: 0; padding: 20px 0; color: var(--on-ink); }
+    .show__text li::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .show__img :global(img) { transform: none !important; }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+// Cíl přesměrování 303 z /api/poptavka.php při selhání (odeslání bez JavaScriptu).
+// Server posílá /poptavka-chyba?duvod=<kód>#duvod-<kód>; konkrétní důvod ukáže CSS :target i bez JS.
+import Base from '../layouts/Base.astro';
+import { firm, u } from '../lib/site';
+
+const back = 'Vraťte se zpět tlačítkem prohlížeče, vyplněné údaje v něm většinou zůstanou. Soubory vyberte znovu.';
+const reasons = [
+  { code: 'udaje', title: 'Některé pole není vyplněné správně.', text: `Jméno a příjmení a e-mail jsou povinné. Přiložte výkres, nebo popište díl. Telefon pište číslicemi, například 602 536 359. ${back}` },
+  { code: 'soubor-typ', title: 'Soubor nejde nahrát.', text: `Použijte PDF, STEP, STP nebo DXF. Soubor musí být skutečně v tomto formátu, nestačí přejmenovat příponu. ${back}` },
+  { code: 'soubor-velikost', title: 'Soubory jsou příliš velké.', text: `Nahrát jde nejvýše 15 MB celkem. Větší soubory pošlete na ${firm.email}. ${back}` },
+  { code: 'soubor-pocet', title: 'Souborů je příliš mnoho.', text: `Nahrát jde nejvýše 5 souborů. Další pošlete na ${firm.email}. ${back}` },
+  { code: 'soubor-prenos', title: 'Soubor se nenahrál.', text: `Přenos se přerušil, nebo je soubor prázdný. ${back}` },
+  { code: 'odeslani', title: 'Poptávka se neodeslala.', text: `Chyba je na naší straně. Zkuste to znovu, nebo volejte ${firm.phone}, ${firm.hours}. Výkres můžete poslat na ${firm.email}.` },
+  { code: 'nastaveni', title: 'Odesílání poptávek teď nefunguje.', text: `Formulář není na serveru nastavený. Pošlete poptávku na ${firm.email}, nebo volejte ${firm.phone}, ${firm.hours}.` },
+  { code: 'omezeni', title: 'Z vašeho připojení přišlo příliš mnoho poptávek.', text: `Zkuste to znovu za hodinu, nebo volejte ${firm.phone}, ${firm.hours}.` },
+  { code: 'puvod', title: 'Poptávka nepřišla z formuláře na tomto webu.', text: 'Otevřete stránku Poptávka a odešlete ji odtamtud znovu.' },
+  { code: 'ochrana', title: 'Formulář obsahuje vyplněné skryté pole.', text: `Nejspíš ho vyplnilo automatické doplňování prohlížeče. Načtěte stránku Poptávka znovu, nebo poptávku pošlete na ${firm.email}.` },
+  { code: 'pozadavek', title: 'Požadavek neobsahoval data formuláře.', text: 'Otevřete stránku Poptávka, vyplňte formulář a odešlete ho znovu.' },
+];
+const fields: Record<string, string> = {
+  jmeno: 'Jméno a příjmení', email: 'E-mail', telefon: 'Telefon', firma: 'Firma', popis: 'Popis dílu',
+  vykres: 'Výkres nebo 3D model', mnozstvi: 'Počet kusů', termin: 'Kdy díly potřebujete',
+  typ_vyroby: 'Služba', material: 'Materiál', vyrobek: 'Podobný výrobek',
+};
+---
+<Base title="Poptávka se neodeslala | Kovovýroba Jiří Frank" description="Poptávku se nepodařilo odeslat. Důvod a další postup." noindex>
+  <section class="section wrap kf-fail">
+    <h1 class="page-title">Poptávka se neodeslala.</h1>
+    <p class="lead">Nic jsme neodeslali. Níže je důvod a co s tím. Kdykoli můžete volat <a class="link nowrap" href={firm.phoneHref}>{firm.phone}</a>, {firm.hours}, nebo psát na <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a>.</p>
+
+    <ul class="kf-fail__reasons">
+      {reasons.map((r) => (
+        <li id={`duvod-${r.code}`} tabindex="-1">
+          <h2>{r.title}</h2>
+          <p>{r.text}</p>
+          {r.code === 'udaje' && <p class="kf-fail__fields" data-fields hidden></p>}
+        </li>
+      ))}
+    </ul>
+
+    <div class="kf-fail__actions">
+      <a class="btn btn--cut" href={u('/poptavka')}>Otevřít formulář znovu</a>
+      <a class="btn btn--line" href={firm.phoneHref}>Zavolat na {firm.phone}</a>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ fields }}>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var code = (p.get('duvod') || '').replace(/[^a-z-]/g, '');
+    if (code && !location.hash && document.getElementById('duvod-' + code)) location.replace('#duvod-' + code);
+    var list = (p.get('pole') || '').split(',').map(function (k) { return fields[k]; }).filter(Boolean);
+    var out = document.querySelector('[data-fields]');
+    if (out && list.length) { out.textContent = 'Zkontrolujte: ' + list.join(', ') + '.'; out.hidden = false; }
+  })();
+</script>
+
+<style>
+  .kf-fail .lead { margin-top: clamp(24px, 3vw, 40px); }
+  .kf-fail__reasons { margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--ink-3); max-width: 900px; }
+  .kf-fail__reasons li { padding: 24px 0; border-bottom: 1px solid var(--ink-3); }
+  .kf-fail__reasons li:focus { outline: none; }
+  .kf-fail__reasons h2 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin-bottom: 10px; }
+  .kf-fail__reasons p { color: var(--muted); }
+  .kf-fail__fields { margin-top: 10px; color: var(--on-ink) !important; }
+  /* S konkrétním důvodem v adrese (#duvod-…) se ukáže jen ten; bez něj celý přehled. */
+  .kf-fail__reasons:has(li:target) li:not(:target) { display: none; }
+  .kf-fail__reasons li:target { border-left: 4px solid var(--error); padding-left: 20px; }
+  .kf-fail__reasons li:target p { color: var(--on-ink); }
+  .kf-fail__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(32px, 4vw, 56px); }
+</style>

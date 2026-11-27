@@ -1,0 +1,128 @@
+---
+import { u } from '../../lib/site';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Photo from '../../components/Photo.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { details } from '../../lib/services';
+
+export function getStaticPaths() {
+  return details.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props;
+const others = details.filter((o) => o.slug !== d.slug);
+const url = `https://www.kovofrank.cz/sluzby/${d.slug}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: d.name,
+    serviceType: d.name,
+    provider: { '@id': 'https://www.kovofrank.cz/#firma' },
+    areaServed: 'Brno',
+    url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Úvod', item: 'https://www.kovofrank.cz/' },
+      { '@type': 'ListItem', position: 2, name: 'Služby', item: 'https://www.kovofrank.cz/sluzby' },
+      { '@type': 'ListItem', position: 3, name: d.name, item: url },
+    ],
+  },
+];
+---
+<Base title={d.title} description={d.description} jsonLd={jsonLd} ogImage={undefined}>
+  <PageHead title={d.h1} crumbs={[{ href: u('/sluzby'), label: 'Služby' }]}>
+    <div class="sd__intro">
+      <p class="lead">{d.intro}</p>
+      <a class="btn btn--cut" href={u(`/poptavka?typ=${d.typ}`)}>{d.cta}</a>
+    </div>
+  </PageHead>
+
+  <section class="section sd__photos" aria-label="Fotografie z výroby">
+    <div class="wrap sd__grid">
+      {d.photos.map((p, i) => (
+        <figure class={`sd__ph sd__ph--${i}`}>
+          <Photo src={p.src} alt={p.alt} sizes="(max-width: 860px) 100vw, 50vw" />
+          <figcaption class="caption">{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="section on-paper">
+    <div class="wrap sd__cols">
+      <div>
+        <h2>{d.makeTitle}</h2>
+        <p class="sd__text">{d.make}</p>
+      </div>
+      <div>
+        <h2>{d.paramsTitle}</h2>
+        {d.params.map((group) => (
+          <table class="specs sd__specs">
+            <tbody>
+              {group.map((row) => (
+                <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+        <p class="muted">Podrobnosti ke strojům najdete na stránce <a class="link" href={u('/vybaveni')}>Vybavení</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-ink-2">
+    <div class="wrap sd__send">
+      <h2>Co poslat k poptávce</h2>
+      <div>
+        <p class="lead">{d.send}</p>
+        <p class="muted">Výkres pošlete přes formulář, nebo na <a class="link" href="mailto:info@kovofrank.cz">info@kovofrank.cz</a>.</p>
+        <a class="btn btn--cut" href={u(`/poptavka?typ=${d.typ}`)}>{d.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="section sd__more" aria-label="Další služby">
+    <div class="wrap">
+      <h2 class="sd__more-h">Další služby</h2>
+      <ul>
+        {others.map((o) => <li><a href={u(`/sluzby/${o.slug}`)}>{o.name}</a></li>)}
+        <li><a href={u('/sluzby')}>Všechny služby</a></li>
+      </ul>
+    </div>
+  </nav>
+  <CtaBlock />
+</Base>
+
+<style>
+  .sd__intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: end; margin-top: clamp(24px, 3vw, 40px); }
+  .sd__intro .lead { max-width: 60ch; font-size: clamp(1.1rem, 1.35vw, 1.3rem); }
+  .sd__intro .btn { justify-self: start; }
+  .sd__photos { padding-top: 0; }
+  .sd__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); align-items: start; }
+  .sd__ph :global(img) { width: 100%; max-width: min(100%, var(--nw, 800px)); }
+  .sd__ph--0 { grid-column: 1 / span 7; grid-row: span 2; }
+  .sd__ph--1 { grid-column: 9 / span 4; }
+  .sd__ph--2 { grid-column: 8 / span 5; }
+  .sd__ph--3 { grid-column: 2 / span 5; }
+  .sd__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 112px); }
+  .sd__cols h2 { margin-bottom: 24px; font-size: clamp(2.2rem, 4vw, 4rem); }
+  .sd__text { font-size: 1.15rem; }
+  .sd__specs { margin-bottom: 28px; }
+  .sd__specs tr:first-child td { font-family: var(--display); font-weight: 800; font-size: 1.6rem; }
+  .sd__send { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); }
+  .sd__send .muted { margin: 16px 0 24px; }
+  .sd__more { padding-block: clamp(56px, 6vw, 96px); }
+  .sd__more-h { font-size: 1.4rem; color: var(--muted); margin-bottom: 16px; }
+  .sd__more ul { border-top: 1px solid var(--ink-3); }
+  .sd__more li { border-bottom: 1px solid var(--ink-3); }
+  .sd__more a { display: block; padding: 14px 0; font: 800 clamp(2rem, 4vw, 3.4rem)/1.1 var(--display); text-decoration: none; }
+  .sd__more a:hover { color: var(--cut); }
+  @media (max-width: 860px) {
+    .sd__intro, .sd__cols, .sd__send { grid-template-columns: 1fr; }
+    .sd__grid > * { grid-column: 1 / -1 !important; margin: 0 !important; grid-row: auto !important; }
+  }
+</style>

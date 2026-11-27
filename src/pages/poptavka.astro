@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { products } from '../lib/catalog';
+import series from '../data/gallery.json';
+import { firm } from '../lib/site';
+
+const titles: Record<string, string> = {};
+for (const p of products) titles[p.slug] = p.title;
+for (const s of series) titles[s.slug] = s.title;
+---
+<Base
+  title="Poptávka výroby | Kovovýroba Jiří Frank"
+  description="Pošlete výkres ve formátu PDF, STEP, STP nebo DXF, materiál a počet kusů. Poptávka je nezávazná. Telefon 602 536 359."
+>
+  <PageHead title="Nezávazně poptat výrobu" lead="Pošlete výkres nebo popište díl. Napište materiál a počet kusů. Poptávka je nezávazná." />
+  <section class="pq">
+    <div class="wrap pq__in">
+      <div class="pq__form">
+        <script type="application/json" id="vyrobky-data" set:html={JSON.stringify(titles)} />
+        <InquiryForm />
+      </div>
+      <aside class="pq__side" aria-label="Přímý kontakt">
+        <p class="muted">Raději zavoláte?</p>
+        <a class="pq__tel num" href={firm.phoneHref}>{firm.phone}</a>
+        <p class="muted">{firm.hours}</p>
+        <p class="pq__mail">Výkres můžete poslat i na <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a>.</p>
+        <p class="muted pq__addr">{firm.legal}<br>{firm.street}<br>{firm.zip} {firm.city} – {firm.district}</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pq { padding-bottom: var(--section); }
+  .pq__in { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+  .pq__side { position: sticky; top: 24px; padding-top: 8px; border-top: 1px solid var(--ink-3); }
+  .pq__tel { display: block; margin: 4px 0; font-size: clamp(1.8rem, 2.6vw, 2.4rem); text-decoration: none; }
+  .pq__tel:hover { color: var(--cut); }
+  .pq__mail { margin-top: 20px; }
+  .pq__addr { margin-top: 20px; font-size: .95rem; }
+  @media (max-width: 960px) {
+    .pq__in { grid-template-columns: 1fr; }
+    .pq__side { position: static; }
+  }
+</style>

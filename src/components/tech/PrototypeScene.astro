@@ -1,0 +1,154 @@
+---
+/**
+ * Výroba prototypů: výkres → 3D model → skutečný výrobek, vše v přesném soutisku
+ * se skutečnou fotkou (gallery/dvouchody-trapezovy-zavit-levy-d65mm-1.jpg, 800 × 600).
+ * Výkres a model jsou ilustrační (obrys změřený z fotky), fotka je skutečný díl.
+ */
+import SceneShell, { type Step } from './SceneShell.astro';
+import Photo from '../Photo.astro';
+import { AXIS_Y, NUT, SHAFT_R, SHAFT_R_MINOR, SHAFT_X0, edgesX, outlinePath, sectionPath } from '../../scripts/machining/prototype-model';
+
+interface Props {
+  title?: string;
+  lead?: string;
+  steps?: Step[];
+  cta?: { href: string; label: string };
+  id?: string;
+}
+const {
+  title = 'Výroba prototypů',
+  lead = 'Vyvíjíme a vyrábíme prototypy a funkční vzorky pro výrobu. Vývojové části dodáváme do vývojových programů tuzemských i zahraničních firem.',
+  steps = [
+    { title: 'Výkres', text: 'Z výkresu čteme rozměry, materiál a požadavky na díl.' },
+    { title: '3D model', text: 'Model ve STEP nebo STP ukáže tvar. Podle něj navrhneme technologii výroby.' },
+    { title: 'Skutečný výrobek', text: 'Funkční vzorek z kovu nebo plastu, připravený na zkoušky a montáž.' },
+  ],
+  cta,
+  id = 'prototypy',
+} = Astro.props;
+
+const caption = 'Dvouchodý trapézový závit levý d 65 mm, matice a šroub';
+const alt = 'Matice s dvouchodým trapézovým závitem levým d 65 mm našroubovaná na šroubu';
+const Y = AXIS_Y;
+const rAt = (x: number) => Math.max(...NUT.filter(([px]) => Math.abs(px - x) < 0.01).map(([, r]) => r));
+// viditelné hrany v dolní (nepřerušené) polovině: kružnice na každém vrcholu obrysu
+const vx = [...new Set(NUT.filter(([, r]) => r > 0).map(([x]) => x))].filter((x) => x > NUT[0][0] && x < NUT[NUT.length - 1][0]);
+const viewEdges = vx.map((x) => `M${x} ${Y}V${Y + rAt(x)}`).join('');
+void edgesX;
+const L = NUT[1][0], R = NUT[NUT.length - 2][0];
+// kóty (bez čísel, jen d 65 mm je skutečný údaj)
+const arrowH = (x: number, y: number, dir: 1 | -1) => `M${x} ${y}l${dir * 11} -3.2v6.4z`;
+const arrowV = (x: number, y: number, dir: 1 | -1) => `M${x} ${y}l-3.2 ${dir * 11}h6.4z`;
+const yDimL = 528, yDimB = 104, xDimD = 436, xThr = 742;
+const description =
+  'Animace ukazuje tři stavy téhož dílu přesně přes sebe: ilustrační výkres matice se šroubem v polovičním řezu, ilustrační 3D model se stejným obrysem a nakonec fotografii skutečného výrobku: dvouchodý trapézový závit levý d 65 mm, matice a šroub. Výkres i model jsou ilustrační, fotka je skutečný díl.';
+---
+<SceneShell
+  name="prototype"
+  id={id}
+  title={title}
+  lead={lead}
+  steps={steps}
+  cta={cta}
+  paper
+  description={description}
+  photo={{ src: 'gallery/dvouchody-trapezovy-zavit-levy-d65mm-1.jpg', alt, caption }}
+>
+  <figure slot="svg" class="pr" data-pr>
+    <div class="pr__box">
+      <div class="pr__photo" data-pr-photo>
+        <Photo src="gallery/dvouchody-trapezovy-zavit-levy-d65mm-1.jpg" alt={alt} sizes="(max-width: 860px) 100vw, 58vw" />
+      </div>
+      <div class="pr__gl" data-pr-gl aria-hidden="true"></div>
+      <svg class="pr__dwg" viewBox="0 0 800 600" aria-hidden="true" focusable="false" data-pr-dwg>
+        <defs>
+          <pattern id={`${id}-hatchp`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" class="pr-hl" />
+          </pattern>
+          <clipPath id={`${id}-ax`}><rect data-pr-axclip x="0" y="0" width="800" height="600" /></clipPath>
+        </defs>
+        <rect class="pr-sheet" x="8" y="8" width="784" height="584" data-g="frame" />
+        <path class="pr-hatch" d={sectionPath()} fill={`url(#${id}-hatchp)`} data-g="hatch" />
+        <g data-g="outline">
+          <path class="pr-thick dr" pathLength="1" d={outlinePath(1)} />
+          <path class="pr-thick dr" pathLength="1" d={outlinePath(-1)} />
+          <path class="pr-thick dr" pathLength="1" d={viewEdges} />
+          <path class="pr-thick dr" pathLength="1" d={`M${L} ${Y - SHAFT_R}H${R}`} />
+          <path class="pr-thin dr" pathLength="1" d={`M${L} ${Y - SHAFT_R_MINOR}H${R}`} />
+          <!-- šroub za maticí: velký průměr tlustě, malý tence, ukončení lomovou čarou -->
+          <path class="pr-thick dr" pathLength="1" d={`M${SHAFT_X0} ${Y - SHAFT_R}H784M${SHAFT_X0} ${Y + SHAFT_R}H784`} />
+          <path class="pr-thin dr" pathLength="1" d={`M${SHAFT_X0} ${Y - SHAFT_R_MINOR}H784M${SHAFT_X0} ${Y + SHAFT_R_MINOR}H784`} />
+          <path class="pr-thin dr" pathLength="1" d={`M784 ${Y - SHAFT_R - 6}c-8 25 8 45 0 75s-8 50 0 75s8 30 0 ${2 * SHAFT_R - 150 + 12}`} />
+        </g>
+        <line class="ms-axis pr-axis" x1="18" y1={Y} x2="790" y2={Y} clip-path={`url(#${id}-ax)`} />
+        <g class="pr-dims" data-g="dims">
+          <path class="pr-dim dr" pathLength="1" d={`M${L} ${Y + 118}V${yDimL + 8}M${R} ${Y + 117}V${yDimL + 8}M${L} ${yDimL}H${R}`} />
+          <path class="pr-dim dr" pathLength="1" d={`M226 ${Y - 168}V${yDimB - 8}M405 ${Y - 168}V${yDimB - 8}M226 ${yDimB}H405`} />
+          <path class="pr-dim dr" pathLength="1" d={`M411 ${Y - 163}H${xDimD + 8}M411 ${Y + 163}H${xDimD + 8}M${xDimD} ${Y - 163}V${Y + 163}`} />
+          <path class="pr-dim dr" pathLength="1" d={`M${xThr} ${Y - SHAFT_R}V${Y + SHAFT_R}`} />
+          <path class="pr-arrow" data-g="arrows" d={
+            arrowH(L, yDimL, 1) + arrowH(R, yDimL, -1) + arrowH(226, yDimB, 1) + arrowH(405, yDimB, -1) +
+            arrowV(xDimD, Y - 163, 1) + arrowV(xDimD, Y + 163, -1) + arrowV(xThr, Y - SHAFT_R, 1) + arrowV(xThr, Y + SHAFT_R, -1)
+          } />
+          <text class="pr-num" data-g="label" transform={`translate(${xThr - 9} ${Y}) rotate(-90)`} text-anchor="middle">d 65 mm</text>
+        </g>
+        <g class="pr-title" data-g="title">
+          <rect x="560" y="540" width="224" height="44" />
+          <line x1="560" y1="562" x2="784" y2="562" />
+          <text x="570" y="556">matice a šroub</text>
+          <text x="570" y="578">ilustrační výkres</text>
+        </g>
+      </svg>
+      <p class="pr__tag" data-pr-tag>skutečný výrobek</p>
+    </div>
+    <figcaption class="pr__cap">{caption}<span class="pr__honest">. Výkres a 3D model jsou ilustrační, fotka je skutečný díl.</span></figcaption>
+  </figure>
+</SceneShell>
+
+<style is:global>
+  .pr { margin: 0; }
+  .pr__box { position: relative; aspect-ratio: 4 / 3; width: 100%; overflow: hidden; }
+  .pr__photo, .pr__gl, .pr__dwg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pr__photo img { width: 100%; height: 100%; display: block; }
+  .pr__photo { opacity: 1; }
+  .pr__dwg { opacity: 0; }
+  .pr__gl canvas { width: 100%; height: 100%; display: block; }
+  .pr__tag { position: absolute; left: 14px; top: 12px; margin: 0; padding: 2px 8px 1px; font: 400 .9rem/1.3 var(--num); color: var(--text-2); border: 1px solid currentColor; background: var(--paper); }
+  .pr__cap { margin-top: 12px; font-size: .95rem; line-height: 1.35; color: var(--text-2); }
+  .pr__honest { color: var(--text-2); }
+  .pr-sheet { fill: none; stroke: var(--text); stroke-width: .8; opacity: .5; }
+  .pr-thick { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linejoin: miter; }
+  .pr-thin { fill: none; stroke: var(--text); stroke-width: 1; }
+  .pr-hl { stroke: var(--text); stroke-width: .9; }
+  .pr-hatch { stroke: none; }
+  .pr-dim { fill: none; stroke: #4f6b82; stroke-width: 1; }
+  .pr-arrow { fill: #4f6b82; }
+  .pr-num { font: 400 17px/1 var(--num); fill: #2f4b62; }
+  .pr-title rect, .pr-title line { fill: none; stroke: var(--text); stroke-width: 1; }
+  .pr-title text { font: 400 13px/1 var(--num); fill: var(--text); }
+  .pr-axis { stroke: var(--text-2); }
+  .pr .dr { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+  /* JS bez pohybu i s pohybem: výkres a fotka řízené posunem */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .pr__dwg { opacity: 1; }
+    html.js .pr__photo { opacity: 0; }
+  }
+
+  /* sticky scéna: soutiskový box vpravo */
+  html.motion .ms--prototype:not(.is-fallback) .ms__media {
+    display: block; position: absolute; z-index: 1;
+    right: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+    top: 50%; transform: translateY(-50%);
+    width: min(57vw, calc((100vh - 150px) * 4 / 3));
+  }
+  html.motion .ms--prototype:not(.is-fallback) .ms__gl { display: none; }
+  html.motion .ms--prototype:not(.is-fallback) .pr__cap { position: absolute; left: 0; top: 100%; }
+  .ms--prototype.is-dark { color: var(--on-ink); }
+  .ms--prototype.is-dark .ms__lead, .ms--prototype.is-dark .ms__steps li p, .ms--prototype.is-dark .pr__cap, .ms--prototype.is-dark .pr__honest { color: var(--muted); }
+  html.motion .ms--prototype.is-dark:not(.is-fallback) .ms__steps li { color: var(--on-ink); }
+  .ms--prototype.is-dark .ms__badge { color: var(--muted); }
+  .ms--prototype.is-dark .ms__ticks i { background: var(--on-ink); }
+  .ms--prototype.is-dark .btn--line { background: var(--ink-3); color: var(--on-ink); }
+  .ms--prototype.is-dark .pr__tag { background: var(--ink); color: var(--muted); }
+</style>

@@ -1,0 +1,152 @@
+---
+import { u } from '../../lib/site';
+/* Materiály: každý má vlastní soustružené čelo (CSS), na desktopu výběr jako radiogroup.
+   Bez JS a na mobilu jsou vidět všechny materiály pod sebou. */
+const materials = [
+  { key: 'ocel', name: 'Ocel', tone: ['#3b4045', '#8e959b', '#e4e7ea'], ring: 2,
+    text: 'Ocel se chová podle složení. Nízkouhlíková ocel tvoří dlouhou třísku, legovaná a tvrdší ocel klade větší odpor řezu.',
+    made: 'ocelové upínací čelisti, ocelová šneková hřídel, příruby, trapézové šrouby, unášecí čepy, hřídele a segmenty', filter: 'ocel', linkText: 'Výrobky z oceli' },
+  { key: 'nerez', name: 'Nerezová ocel', tone: ['#5d6368', '#b4babe', '#f4f6f7'], ring: 1.4,
+    text: 'Nerezová ocel se v řezu zpevňuje a špatně odvádí teplo. Nástroj musí být ostrý a řez plynulý.' },
+  { key: 'titan', name: 'Titan', tone: ['#46423f', '#87807a', '#d6cfc6'], ring: 1.8,
+    text: 'Titan špatně vede teplo, takže se teplo drží u břitu. Obrábí se ostrým nástrojem a nižší řeznou rychlostí.' },
+  { key: 'mosaz', name: 'Mosaz', tone: ['#6a4c14', '#c39b45', '#f6e2a0'], ring: 1.6,
+    text: 'Obráběcí mosaz se řeže snadno. Tříska se láme nakrátko a povrch po řezu zůstává čistý.',
+    made: 'kuželová redukce, trapézová matice', filter: 'mosaz', linkText: 'Výrobky z mosazi' },
+  { key: 'bronz', name: 'Bronz', tone: ['#55361a', '#a77440', '#e7b98a'], ring: 2.2,
+    text: 'Bronz se obrábí dobře a drží tvar. Pro kluzné vlastnosti se v technické praxi používá na ložiska a kluzná pouzdra.' },
+  { key: 'med', name: 'Měď', tone: ['#5f2913', '#b8653a', '#f5ae84'], ring: 1.8,
+    text: 'Měď je měkká a houževnatá. Tříska se špatně láme a materiál se lepí na břit, proto potřebuje ostrý nástroj a chlazení.' },
+  { key: 'hlinik', name: 'Hliníkové slitiny', tone: ['#7d8388', '#c8ccd0', '#ffffff'], ring: 3, milled: true,
+    text: 'Slitiny hliníku se obrábějí snadno a snesou vysoké řezné rychlosti. Měkčí slitiny se lepí na břit, tvrdší slitiny jako dural tvoří kratší třísku.',
+    made: 'držák motoru, skříň pro motory, lamely, upínací segment, odlévací forma z AlMgSi, základna a vsuvný rámeček z duralu', filter: 'hlinik', linkText: 'Výrobky z hliníkových slitin' },
+  { key: 'plast', name: 'Plasty', tone: ['#d5d3cc', '#e7e5df', '#f3f2ee'], ring: 2.6, matte: true,
+    text: 'Plasty špatně vedou teplo a při řezu měknou. Materiál pruží, proto potřebuje ostrý nástroj a šetrné upnutí.',
+    madeGallery: true },
+];
+---
+<section class="mats section" aria-labelledby="mats-h">
+  <div class="wrap">
+    <div class="mats__head">
+      <h2 id="mats-h">Materiály, které obrábíme</h2>
+      <p class="lead muted">Kovy i plasty. Každý materiál se pod nožem chová jinak.</p>
+    </div>
+
+    <div class="mats__ui" data-mats>
+      <div class="mats__list" role="radiogroup" aria-label="Materiál" data-mats-list>
+        {materials.map((m, i) => (
+          <button type="button" class="mats__btn" role="radio" aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+            aria-controls={`mat-${m.key}`} data-key={m.key}>{m.name}</button>
+        ))}
+      </div>
+
+      <ul class="mats__panels">
+        {materials.map((m, i) => (
+          <li class="mat" id={`mat-${m.key}`} data-key={m.key} data-active={i === 0 ? '' : undefined}
+            style={`--d:${m.tone[0]};--m:${m.tone[1]};--l:${m.tone[2]};--ring:${m.ring}px`}>
+            <div class:list={['face', { 'face--milled': m.milled, 'face--matte': m.matte }]} aria-hidden="true">
+              <span class="face__bore"></span>
+            </div>
+            <div class="mat__text">
+              <h3>{m.name}</h3>
+              <p>{m.text}</p>
+              {m.made && <p class="mat__made"><span class="muted">Z naší výroby:</span> {m.made}.</p>}
+              {m.madeGallery && <p class="mat__made"><span class="muted">Ve fotogalerii:</span> <a class="link" href={u('/fotogalerie#vyroba-dilu-inhalatoru')}>soustružení dílu inhalátoru z plastu</a>.</p>}
+              {m.filter && <a class="link mat__link" href={u(`/produkty?material=${m.filter}`)}>{m.linkText}</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-mats]');
+  if (root) {
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.mats__btn')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.mat')];
+    const select = (i: number, focus = false) => {
+      btns.forEach((b, j) => { b.setAttribute('aria-checked', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => p.toggleAttribute('data-active', i === j));
+      if (focus) btns[i].focus();
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => select(i));
+      b.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        select((i + d + btns.length) % btns.length, true);
+      });
+    });
+    // Odlesk na soustruženém čele sleduje kurzor: tak se anizotropie kovu chová ve skutečnosti
+    if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.addEventListener('pointermove', (e) => {
+        const face = root.querySelector<HTMLElement>('.mat[data-active] .face');
+        if (!face) return;
+        const r = face.getBoundingClientRect();
+        const a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+        face.style.setProperty('--a', `${(a * 180) / Math.PI + 90}deg`);
+      });
+    }
+    root.classList.add('is-enhanced');
+  }
+</script>
+
+<style>
+  .mats { background: var(--ink); }
+  .mats__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+  .mats__list { display: none; }
+  .mats__panels { display: grid; gap: 40px; }
+
+  .mat { display: grid; grid-template-columns: 112px 1fr; gap: 20px; align-items: start; }
+  .mat h3 { margin-bottom: 8px; }
+  .mat__made { margin-top: 10px; font-size: .98rem; }
+  .mat__link { display: inline-block; margin-top: 10px; }
+
+  /* Soustružené čelo: jemné drážky po noži + dvoulaločný anizotropní odlesk */
+  .face {
+    --a: 35deg;
+    position: relative; aspect-ratio: 1; border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle at 50% 50%, rgb(255 255 255 / .05) 0 calc(var(--ring) * .5), rgb(0 0 0 / .07) calc(var(--ring) * .5) var(--ring)),
+      conic-gradient(from var(--a), var(--d) 0deg, var(--l) 14deg, var(--m) 40deg, var(--d) 90deg, var(--m) 150deg, var(--l) 194deg, var(--m) 220deg, var(--d) 270deg, var(--m) 330deg, var(--d) 360deg);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), inset 0 0 24px rgb(0 0 0 / .35);
+    transition: --a .3s linear;
+  }
+  .face--milled {
+    background:
+      repeating-radial-gradient(circle at 150% 50%, rgb(255 255 255 / .09) 0 1px, rgb(0 0 0 / .06) 1px var(--ring)),
+      conic-gradient(from var(--a), var(--d) 0deg, var(--l) 20deg, var(--m) 60deg, var(--d) 120deg, var(--m) 180deg, var(--l) 210deg, var(--m) 250deg, var(--d) 300deg, var(--d) 360deg);
+  }
+  .face--matte {
+    background: repeating-radial-gradient(circle at 50% 50%, rgb(0 0 0 / .03) 0 1px, transparent 1px var(--ring)), radial-gradient(circle at 40% 35%, var(--l), var(--m) 60%, var(--d));
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08);
+  }
+  .face__bore { position: absolute; inset: 39%; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--l) 70%, transparent), 0 0 0 4px rgb(0 0 0 / .4); }
+
+  @property --a { syntax: '<angle>'; inherits: true; initial-value: 35deg; }
+
+  @media (min-width: 1024px) {
+    .is-enhanced { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(24px, 4vw, 64px); }
+    .is-enhanced .mats__list { display: flex; flex-direction: column; border-top: 1px solid var(--ink-3); }
+    .mats__btn {
+      display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0; background: none; border: 0;
+      border-bottom: 1px solid var(--ink-3); font: 700 1.6rem/1.1 var(--display); text-align: left; color: var(--muted); cursor: pointer;
+    }
+    .mats__btn:hover { color: var(--on-ink); }
+    .mats__btn[aria-checked='true'] { color: var(--on-ink); }
+    .mats__btn[aria-checked='true']::after { content: ''; width: 10px; height: 10px; background: var(--cut); }
+    .is-enhanced .mats__panels { display: block; position: relative; min-height: 520px; }
+    .is-enhanced .mat { display: none; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+    .is-enhanced .mat[data-active] { display: grid; }
+    .is-enhanced .face { max-width: 520px; }
+    .is-enhanced .mat h3 { font-size: clamp(2.5rem, 4vw, 4rem); }
+  }
+
+  @media (max-width: 860px) {
+    .mats__head { grid-template-columns: 1fr; }
+    .mat { grid-template-columns: 76px 1fr; gap: 16px; }
+  }
+</style>

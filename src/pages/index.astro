@@ -1,0 +1,41 @@
+---
+import { u } from '../lib/site';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Materials from '../components/home/Materials.astro';
+import Services from '../components/home/Services.astro';
+import Products from '../components/home/Products.astro';
+import Machines from '../components/home/Machines.astro';
+import About from '../components/home/About.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import TurningScene from '../components/tech/TurningScene.astro';
+import MillingScene from '../components/tech/MillingScene.astro';
+import PrototypeScene from '../components/tech/PrototypeScene.astro';
+---
+<Base
+  title="Zakázkové obrábění kovů v Brně | Kovovýroba Jiří Frank"
+  description="Soustružení od Ø0,5 mm do Ø380 mm, frézování, kusová a malosériová výroba, prototypy. Vlastní stroje v Brně. Pošlete výkres."
+>
+  <div class="home">
+    <Hero />
+    <TurningScene cta={{ href: u('/sluzby/soustruzeni'), label: 'Zobrazit soustružení' }} />
+    <MillingScene cta={{ href: u('/sluzby/frezovani'), label: 'Zobrazit frézování' }} />
+    <PrototypeScene cta={{ href: u('/sluzby/prototypy'), label: 'Zobrazit výrobu prototypů' }} />
+    <div class="home__products"><Products /></div>
+    <Materials />
+    <Services />
+    <Machines />
+    <About />
+    <CtaBlock />
+  </div>
+</Base>
+
+<style>
+  /* Mobil: důkaz (výrobky) hned pod úvod, před technologie */
+  @media (max-width: 860px) {
+    .home { display: flex; flex-direction: column; }
+    .home > :global(*) { order: 5; }
+    .home > :global(.hero) { order: 1; }
+    .home__products { order: 2 !important; }
+  }
+</style>

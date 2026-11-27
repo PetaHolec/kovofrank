@@ -1,0 +1,89 @@
+---
+import { u } from '../lib/site';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+
+const main = [
+  { href: u('/sluzby/soustruzeni'), name: 'Soustružení', photo: 'gallery/vyroba-ctyrchodeho-zavitu-5.jpg', alt: 'Soustružení čtyřchodého závitu',
+    text: 'Soustružíme díly od Ø0,5 mm do Ø380 mm, největší točná délka je 750 mm. Strojním posuvem děláme jednochodé i vícechodé závity, kužely a kuželové závity.',
+    machines: 'SV18RA, MN80A', cta: 'Zobrazit soustružení' },
+  { href: u('/sluzby/frezovani'), name: 'Frézování', photo: 'gallery/frezovani-ulozeni-pro-montaz-ventilu-4.jpg', alt: 'Frézování uložení pro montáž ventilu',
+    text: 'Frézujeme vertikálně i horizontálně. Na FV32 obrábíme kovové i nekovové materiály do rozměru 370 × 170 × 320 mm, jiné rozměry po konzultaci.',
+    machines: 'FV32, FN22, FHU17', cta: 'Zobrazit frézování' },
+  { href: u('/sluzby/kusova-a-maloseriova-vyroba'), name: 'Kusová a malosériová výroba', photo: 'products/priruby-ocel.jpg', alt: 'Ocelové příruby',
+    text: 'Vyrábíme jednotlivé kusy a malé série z kovových i nekovových materiálů podle vašeho návrhu a požadavků. Patří sem atypické díly pro stroje a zařízení a opracování odlitků.',
+    machines: 'SV18RA, MN80A, FV32, FN22, FHU17', cta: 'Zobrazit kusovou a malosériovou výrobu' },
+  { href: u('/sluzby/prototypy'), name: 'Vývoj a výroba prototypů', photo: 'products/dil-senzoru-pro-automobilovy-prumysl.jpg', alt: 'Díl senzoru pro automobilový průmysl',
+    text: 'Vyvíjíme a vyrábíme prototypy a funkční vzorky pro výrobu. Navrhujeme a vyrábíme k nim pomocné přípravky, speciální nářadí a měřicí pomůcky.',
+    machines: 'SV18RA, MN80A, FV32, FN22, FHU17', cta: 'Zobrazit výrobu prototypů' },
+];
+const extra = [
+  { id: 'zamecnicke-prace', name: 'Zámečnické práce', text: 'Vyrábíme a kompletujeme menší ocelové konstrukce. Děláme drobné zámečnické práce a dílčí úpravy součástí.', typ: 'zamecnicke' },
+  { id: 'jemne-piskovani', name: 'Jemné pískování', text: 'Součásti jemně pískujeme. Jemné pískování je tryskání povrchu jemným abrazivem, které povrch sjednotí a zmatní.', typ: 'piskovani' },
+  { id: 'konstrukcni-spoluprace', name: 'Konstrukční spolupráce', text: 'Spolupracujeme na konstrukci součástí a děláme konstruktérskou činnost. Navrhujeme a vyrábíme pomocné přípravky potřebné k dokončení součásti.', typ: 'konstrukce' },
+  { id: 'technologicke-poradenstvi', name: 'Technologické poradenství', text: 'Radíme s výrobními technologiemi při vývoji i výrobě. Pro danou součást navrhneme technologii výroby.', typ: 'poradenstvi' },
+];
+---
+<Base
+  title="Služby: soustružení, frézování, prototypy | Kovovýroba Jiří Frank"
+  description="Soustružení, frézování, kusová a malosériová výroba, prototypy, zámečnické práce, jemné pískování, konstrukce a poradenství v Brně."
+>
+  <PageHead title="Služby" lead="Obrábíme kovy a další materiály, především soustružením a frézováním. Vedle obrábění děláme zámečnické práce a jemné pískování. S konstrukcí a technologií pomůžeme ještě před výrobou." />
+
+  <section class="sv" aria-label="Obrábění">
+    {main.map((s, i) => (
+      <article class:list={['sv__row', { 'on-paper': i % 2 === 1, 'sv__row--rev': i % 2 === 1 }]}>
+        <div class="wrap sv__in">
+          <a class="sv__ph" href={s.href} tabindex="-1" aria-hidden="true"><Photo src={s.photo} alt="" sizes="(max-width: 860px) 100vw, 50vw" /></a>
+          <div class="sv__body">
+            <h2><a href={s.href}>{s.name}</a></h2>
+            <p class="lead">{s.text}</p>
+            <p class="muted">Stroje: <span class="num">{s.machines}</span></p>
+            <a class="link" href={s.href}>{s.cta}</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="section on-ink-2" aria-labelledby="dalsi-h">
+    <div class="wrap">
+      <h2 id="dalsi-h" class="sv__h">Před výrobou a po ní</h2>
+      <div class="sv__extra">
+        {extra.map((e) => (
+          <article id={e.id}>
+            <h3>{e.name}</h3>
+            <p>{e.text}</p>
+            <a class="link" href={u(`/poptavka?typ=${e.typ}`)}>Nezávazně poptat</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBlock />
+</Base>
+
+<style>
+  .sv__row { padding-block: clamp(56px, 7vw, 112px); }
+  .sv__in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 96px); align-items: center; }
+  .sv__row--rev .sv__ph { order: 2; }
+  .sv__ph { display: block; max-width: 800px; }
+  .sv__ph :global(img) { width: 100%; }
+  .sv__body h2 { margin-bottom: 20px; }
+  .sv__body h2 a { text-decoration: none; }
+  .sv__body h2 a:hover { color: var(--cut); }
+  .on-paper .sv__body h2 a:hover { color: var(--cut-text); }
+  .sv__body .lead { margin-bottom: 16px; }
+  .sv__body .muted { margin-bottom: 16px; }
+  .sv__h { margin-bottom: clamp(32px, 4vw, 64px); }
+  .sv__extra { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 5vw, 96px); }
+  .sv__extra article { padding: 28px 0; border-top: 1px solid var(--ink-3); scroll-margin-top: 24px; }
+  .sv__extra h3 { margin-bottom: 12px; }
+  .sv__extra p { margin-bottom: 12px; }
+  @media (max-width: 860px) {
+    .sv__in, .sv__extra { grid-template-columns: 1fr; }
+    .sv__row--rev .sv__ph { order: 0; }
+  }
+</style>

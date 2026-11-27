@@ -1,0 +1,1101 @@
+{
+ "categories": [
+  {
+   "key": "hridele-a-cepy",
+   "name": "Hřídele a čepy",
+   "desc": "Hřídelky, drážkové, šnekové, klikové a unášecí hřídele, unášecí čepy."
+  },
+  {
+   "key": "srouby-matice-zavity",
+   "name": "Šrouby, matice a závitové díly",
+   "desc": "Trapézové, kuličkové a polohovací šrouby, matice, táhla s oblým závitem, závitová pouzdra."
+  },
+  {
+   "key": "prevody-a-pohony",
+   "name": "Převody a pohony",
+   "desc": "Ozubená kola, součásti převodů, spojka, držáky a skříně motorů, hnací jednotky."
+  },
+  {
+   "key": "pouzdra-priruby-redukce",
+   "name": "Pouzdra, příruby a redukce",
+   "desc": "Pouzdra, stahovací pouzdra, příruby, kuželové redukce, plášť ložiskového uložení."
+  },
+  {
+   "key": "segmenty-a-cerpadla",
+   "name": "Segmenty a díly čerpadel",
+   "desc": "Poháněcí, unášecí a přepouštěcí segmenty, segmenty pro elektrotechniku, lopatková kola."
+  },
+  {
+   "key": "dily-pristroju",
+   "name": "Díly přístrojů a zařízení",
+   "desc": "Díly inhalátorů a lékařských přístrojů, díl senzoru, chemický generátor, zátka filtračního zařízení."
+  },
+  {
+   "key": "nastroje-upinani-pripravky",
+   "name": "Nástroje, upínání a přípravky",
+   "desc": "Kleštiny, upínací čelisti a segmenty, lemovací nástroj, držáky a uložení pro montáž ventilu, odlévací formy."
+  },
+  {
+   "key": "konstrukcni-dily",
+   "name": "Konstrukční a tvarové díly",
+   "desc": "Konzoly, základny a rámečky, klec pro vzduchotechniku, lamely, rozety, vedení, držadla."
+  }
+ ],
+ "products": [
+  {
+   "slug": "vedeni",
+   "title": "Vedení",
+   "category": "konstrukcni-dily",
+   "material": null,
+   "photos": [
+    "vedeni.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "podavaci-kolecko-perforovane-folie",
+   "title": "Podávací kolečko perforované fólie",
+   "category": "dily-pristroju",
+   "material": null,
+   "photos": [
+    "produkty-podavaci-kolecko-perforovane-folie.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "specialni-klestiny",
+   "title": "Speciální kleštiny",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "specialni-klestiny.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "trapezovy-zavit-levy-d65-matice-a-sroub",
+   "title": "Trapézový závit levý d65 matice a šroub",
+   "category": "srouby-matice-zavity",
+   "material": null,
+   "photos": [
+    "dvouchody-trapezovy-zavit-levy-d65mm-matice-se-sroubem.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "dil-senzoru-pro-automobilovy-prumysl",
+   "title": "Díl senzoru pro automobilový průmysl",
+   "category": "dily-pristroju",
+   "material": null,
+   "photos": [
+    "dil-senzoru-pro-automobilovy-prumysl.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "drzak-motoru-z-hlinikove-slitiny",
+   "title": "Držák motoru z hliníkové slitiny",
+   "category": "prevody-a-pohony",
+   "material": "slitina hliníku",
+   "photos": [
+    "drzak-motoru-1.jpg",
+    "drzak-motoru-2.jpg"
+   ],
+   "dims": [
+    [
+     559,
+     600
+    ],
+    [
+     600,
+     599
+    ]
+   ]
+  },
+  {
+   "slug": "skrin-z-hlinikove-slitiny-pro-motory",
+   "title": "Skříň z hliníkové slitiny pro motory",
+   "category": "prevody-a-pohony",
+   "material": "slitina hliníku",
+   "photos": [
+    "skrin-s-motory.jpg"
+   ],
+   "dims": [
+    [
+     496,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "dil-inhalatoru",
+   "title": "Díl inhalátoru",
+   "category": "dily-pristroju",
+   "material": null,
+   "photos": [
+    "dil-inhalatoru-1.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "upravovane-dily-pro-inhalatory",
+   "title": "Upravované díly pro inhalátory",
+   "category": "dily-pristroju",
+   "material": null,
+   "photos": [
+    "dil-inhalatoru-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "dily-pro-skrin-motoru-hnaci-jednotky",
+   "title": "Díly pro skříň motoru, hnací jednotky",
+   "category": "prevody-a-pohony",
+   "material": null,
+   "photos": [
+    "dily-skrin-motory.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     432
+    ]
+   ]
+  },
+  {
+   "slug": "klikova-hridelka-pro-davkovace",
+   "title": "Kliková hřídelka pro dávkovače",
+   "category": "hridele-a-cepy",
+   "material": null,
+   "photos": [
+    "klikova-hridelka.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     560
+    ]
+   ]
+  },
+  {
+   "slug": "ozubena-kola-pohonu",
+   "title": "Ozubená kola pohonu",
+   "category": "prevody-a-pohony",
+   "material": null,
+   "photos": [
+    "ozubena-kola.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     516
+    ]
+   ]
+  },
+  {
+   "slug": "soucastky-do-lekarskych-pristroju-pro-digitalni-davkovace-infuzni-pumpy",
+   "title": "Součástky do lékařských přístrojů pro digitální dávkovače infúzní pumpy",
+   "category": "dily-pristroju",
+   "material": null,
+   "photos": [
+    "soucasti-lekarskych-pristroju.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     503
+    ]
+   ]
+  },
+  {
+   "slug": "jednotlive-soucasti-prevodu",
+   "title": "Jednotlivé součásti převodů",
+   "category": "prevody-a-pohony",
+   "material": null,
+   "photos": [
+    "soucasti-prevodu.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     522
+    ]
+   ]
+  },
+  {
+   "slug": "lemovaci-nastroj-bez-drzadla",
+   "title": "Lemovací nástroj bez držadla",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "lemovaci-nastroj-1.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "lemovaci-nastroj",
+   "title": "Lemovací nástroj",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "lemovaci-nastroj-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "stahovaci-pouzdro",
+   "title": "Stahovací pouzdro",
+   "category": "pouzdra-priruby-redukce",
+   "material": null,
+   "photos": [
+    "stahovaci-pouzdro-1.jpg",
+    "stahovaci-pouzdro-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "ocelove-upinaci-celisti",
+   "title": "Ocelové upínací čelisti",
+   "category": "nastroje-upinani-pripravky",
+   "material": "ocel",
+   "photos": [
+    "upinaci-celisti-a.jpg",
+    "upinaci-celisti-a-1.jpg",
+    "upinaci-celisti-ocel-b.jpg",
+    "upinaci-celisti-ocel-b-1.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "ulozeni-pro-montaz-ventilu",
+   "title": "Uložení pro montáž ventilu",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "ulozeni-pro-montaz-ventilu.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "chemicky-generator",
+   "title": "Chemický generátor",
+   "category": "dily-pristroju",
+   "material": null,
+   "photos": [
+    "chemicky-generator-1.jpg",
+    "chemicky-generator-2.jpg",
+    "chemicky-generator-3.jpg",
+    "chemicky-generator-4.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "drazkova-hridel",
+   "title": "Drážková hřídel",
+   "category": "hridele-a-cepy",
+   "material": null,
+   "photos": [
+    "drazkova-hridel-1.jpg",
+    "drazkova-hridel-2.jpg"
+   ],
+   "dims": [
+    [
+     450,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "drzadla",
+   "title": "Držadla",
+   "category": "konstrukcni-dily",
+   "material": null,
+   "photos": [
+    "drzadla.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "drzak-meridel",
+   "title": "Držák měřidel",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "drzak-meridel-1.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     450
+    ]
+   ]
+  },
+  {
+   "slug": "hridelka",
+   "title": "Hřídelka",
+   "category": "hridele-a-cepy",
+   "material": null,
+   "photos": [
+    "hridelka-1.jpg",
+    "hridelka-2.jpg",
+    "hridelka-3.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "klec-pro-vzduchotechniku",
+   "title": "Klec pro vzduchotechniku",
+   "category": "konstrukcni-dily",
+   "material": null,
+   "photos": [
+    "klec-vzduchotechnika.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "klestina",
+   "title": "Kleština",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "klestina.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "konzoly",
+   "title": "Konzoly",
+   "category": "konstrukcni-dily",
+   "material": null,
+   "photos": [
+    "konzoly-1.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "kuzelova-redukce-mosaz",
+   "title": "Kuželová redukce mosaz",
+   "category": "pouzdra-priruby-redukce",
+   "material": "mosaz",
+   "photos": [
+    "kuzelova-redukce-mosaz.jpg",
+    "kuzelova-redukce-mosaz-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ],
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "lamely-z-hlinikove-slitiny",
+   "title": "Lamely z hliníkové slitiny",
+   "category": "konstrukcni-dily",
+   "material": "slitina hliníku",
+   "photos": [
+    "lamely.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "lopatkova-kola-do-laboratornich-cerpadel",
+   "title": "Lopatková kola do laboratorních čerpadel",
+   "category": "segmenty-a-cerpadla",
+   "material": null,
+   "photos": [
+    "lopatkova-kola.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "ocelova-snekova-hridel",
+   "title": "Ocelová šneková hřídel",
+   "category": "hridele-a-cepy",
+   "material": "ocel",
+   "photos": [
+    "ocelova-snekova-hridel.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "odlevaci-forma-z-materialu-almgsi",
+   "title": "Odlévací forma z materiálu AlMgSi",
+   "category": "nastroje-upinani-pripravky",
+   "material": "AlMgSi",
+   "photos": [
+    "odlevaci-forma-almgsi.jpg",
+    "odlevaci-forma-almgsi-1.jpg",
+    "odlevaci-forma-almgsi-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "ozubena-kola",
+   "title": "Ozubená kola",
+   "category": "prevody-a-pohony",
+   "material": null,
+   "photos": [
+    "ozubena-kola-1.jpg",
+    "ozubena-kola-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "plast-pro-loziskove-ulozeni-hridele-vc-hridele",
+   "title": "Plášť pro ložiskové uložení hřídele vč. hřídele",
+   "category": "pouzdra-priruby-redukce",
+   "material": null,
+   "photos": [
+    "plast-pro-loziskove-ulozeni-hridele-a-hridel.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "pohaneci-segmenty-cerpadla-typ-1",
+   "title": "Poháněcí segmenty čerpadla typ 1",
+   "category": "segmenty-a-cerpadla",
+   "material": null,
+   "photos": [
+    "pohaneci-segmenty-cerpadla-typ-1-1.jpg",
+    "pohaneci-segmenty-cerpadla-typ-1-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     450
+    ],
+    [
+     800,
+     450
+    ]
+   ]
+  },
+  {
+   "slug": "pohaneci-segmenty-cerpadla-typ-2",
+   "title": "Poháněcí segmenty čerpadla typ 2",
+   "category": "segmenty-a-cerpadla",
+   "material": null,
+   "photos": [
+    "pohaneci-segmenty-cerpadla-typ-2-1.jpg",
+    "pohaneci-segmenty-cerpadla-typ-2-2.jpg",
+    "pohaneci-segmenty-cerpadla-typ-2-3.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     450
+    ],
+    [
+     800,
+     450
+    ],
+    [
+     800,
+     450
+    ]
+   ]
+  },
+  {
+   "slug": "pouzdra",
+   "title": "Pouzdra",
+   "category": "pouzdra-priruby-redukce",
+   "material": null,
+   "photos": [
+    "pouzdra.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "pouzdro",
+   "title": "Pouzdro",
+   "category": "pouzdra-priruby-redukce",
+   "material": null,
+   "photos": [
+    "pouzdro.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "priruba-ocel",
+   "title": "Příruba ocel",
+   "category": "pouzdra-priruby-redukce",
+   "material": "ocel",
+   "photos": [
+    "priruba-ocel.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "priruby-ocel",
+   "title": "Příruby ocel",
+   "category": "pouzdra-priruby-redukce",
+   "material": "ocel",
+   "photos": [
+    "priruby-ocel.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "regulacni-spojka",
+   "title": "Regulační spojka",
+   "category": "prevody-a-pohony",
+   "material": null,
+   "photos": [
+    "regulacni-spojka.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "kompletni-hnaci-jednotka-pro-robota",
+   "title": "Kompletní hnací jednotka pro robota",
+   "category": "prevody-a-pohony",
+   "material": null,
+   "photos": [
+    "robot-hnaci-jednotka.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     559
+    ]
+   ]
+  },
+  {
+   "slug": "motorova-skrin-robota",
+   "title": "Motorová skříň robota",
+   "category": "prevody-a-pohony",
+   "material": null,
+   "photos": [
+    "robot-motorova-skrin.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     532
+    ]
+   ]
+  },
+  {
+   "slug": "rozety",
+   "title": "Rozety",
+   "category": "konstrukcni-dily",
+   "material": null,
+   "photos": [
+    "rozety.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     470
+    ]
+   ]
+  },
+  {
+   "slug": "segment-pro-prepousteni-kapalin",
+   "title": "Segment pro přepouštění kapalin",
+   "category": "segmenty-a-cerpadla",
+   "material": null,
+   "photos": [
+    "segment-prepousteni-kapalin-1.jpg",
+    "segment-prepousteni-kapalin-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "segment-pro-elektrotechniku",
+   "title": "Segment pro elektrotechniku",
+   "category": "segmenty-a-cerpadla",
+   "material": null,
+   "photos": [
+    "segment-pro-elektrotechniku-1.jpg",
+    "segment-pro-elektrotechniku-2.jpg",
+    "segment-pro-elektrotechniku-3.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "tahlo-s-oblym-zavitem",
+   "title": "Táhlo s oblým závitem",
+   "category": "srouby-matice-zavity",
+   "material": null,
+   "photos": [
+    "tahlo-s-oblym-zavitem-1.jpg",
+    "tahlo-s-oblym-zavitem-2.jpg",
+    "tahlo-s-oblym-zavitem-3.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     450
+    ],
+    [
+     800,
+     450
+    ],
+    [
+     800,
+     450
+    ]
+   ]
+  },
+  {
+   "slug": "tlakove-uzavery-pro-testy-tesneni-ventilu",
+   "title": "Tlakové uzávěry pro testy těsnění ventilů",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "tlakove-uzavery.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "trapezova-matice-mosaz",
+   "title": "Trapézová matice mosaz",
+   "category": "srouby-matice-zavity",
+   "material": "mosaz",
+   "photos": [
+    "trapezova-matice-mosaz.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "trapezove-srouby-ocel",
+   "title": "Trapézové šrouby ocel",
+   "category": "srouby-matice-zavity",
+   "material": "ocel",
+   "photos": [
+    "trapezove-srouby-ocel.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "unaseci-cepy-ocel",
+   "title": "Unášecí čepy ocel",
+   "category": "hridele-a-cepy",
+   "material": "ocel",
+   "photos": [
+    "unaseci-cepy-ocel.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "unaseci-hridel-s-prirubou",
+   "title": "Unášecí hřídel s přírubou",
+   "category": "hridele-a-cepy",
+   "material": null,
+   "photos": [
+    "unaseci-hridel-s-prirubou.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "unaseci-hridele-ocel",
+   "title": "Unášecí hřídele ocel",
+   "category": "hridele-a-cepy",
+   "material": "ocel",
+   "photos": [
+    "unaseci-hridele-ocel.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "unaseci-segmenty-ocel",
+   "title": "Unášecí segmenty ocel",
+   "category": "segmenty-a-cerpadla",
+   "material": "ocel",
+   "photos": [
+    "unaseci-segmenty-ocel.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "upinaci-segment-ze-slitiny-hliniku",
+   "title": "Upínací segment ze slitiny hliníku",
+   "category": "nastroje-upinani-pripravky",
+   "material": "slitina hliníku",
+   "photos": [
+    "upinaci-segment-1.jpg",
+    "upinaci-segment-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ],
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "zakladna-a-vsuvny-ramecek-dural",
+   "title": "Základna a vsuvný rámeček dural",
+   "category": "konstrukcni-dily",
+   "material": "dural",
+   "photos": [
+    "zakladna-a-vsuvny-ramecek-dural.jpg",
+    "zakladna-a-vsuvny-ramecek-dural-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ],
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "zatka-filtracniho-zarizeni-a-drzak-elektroniky",
+   "title": "Zátka filtračního zařízení a držák elektroniky",
+   "category": "dily-pristroju",
+   "material": null,
+   "photos": [
+    "zatka-a-drzak.jpg"
+   ],
+   "dims": [
+    [
+     600,
+     511
+    ]
+   ]
+  },
+  {
+   "slug": "zavitova-pouzdra",
+   "title": "Závitová pouzdra",
+   "category": "srouby-matice-zavity",
+   "material": null,
+   "photos": [
+    "zavitova-pouzdra.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     449
+    ]
+   ]
+  },
+  {
+   "slug": "drzak-pro-montaz-ventilu",
+   "title": "Držák pro montáž ventilu",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "drzak-ventilu-1.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "drzaky-pro-montaz-ventilu",
+   "title": "Držáky pro montáž ventilů",
+   "category": "nastroje-upinani-pripravky",
+   "material": null,
+   "photos": [
+    "drzak-ventilu-2.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "kulickovy-sroub",
+   "title": "Kuličkový šroub",
+   "category": "srouby-matice-zavity",
+   "material": null,
+   "photos": [
+    "kulickovy-sroub.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  },
+  {
+   "slug": "polohovaci-sroub",
+   "title": "Polohovací šroub",
+   "category": "srouby-matice-zavity",
+   "material": null,
+   "photos": [
+    "polohovaci-sroub.jpg"
+   ],
+   "dims": [
+    [
+     800,
+     600
+    ]
+   ]
+  }
+ ]
+}

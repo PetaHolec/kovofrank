@@ -1,0 +1,102 @@
+---
+import { u } from '../lib/site';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import series from '../data/gallery.json';
+---
+<Base
+  title="Fotogalerie výroby: závity, táhla, uložení | Kovovýroba Jiří Frank"
+  description="Fotografie z výroby: čtyřchodý a tříchodý závit, dvouchodý trapézový závit d65, táhlo s oblým závitem, frézování uložení pro ventil."
+>
+  <PageHead title="Fotogalerie" lead="Díly a obráběcí operace z naší výroby. U závitů, táhla a uložení pro ventil ukazujeme i postup. Podobný díl můžete poptat přímo od fotografie." />
+
+  <nav class="wrap fg__toc" aria-label="Série fotografií">
+    <ul>{series.map((s) => <li><a class="link" href={`#${s.slug}`}>{s.title}</a> <span class="num muted">{s.images.length}</span></li>)}</ul>
+  </nav>
+
+  {series.map((s, i) => (
+    <section class:list={['fg', { 'on-ink-2': i % 2 === 1 }]} id={s.slug} aria-labelledby={`h-${s.slug}`}>
+      <div class="wrap fg__head">
+        <h2 id={`h-${s.slug}`}>{s.title}</h2>
+        <p class="muted">{s.caption}</p>
+        <a class="link fg__cta" href={u(`/poptavka?vyrobek=${encodeURIComponent(s.slug)}`)}>Poptat podobný výrobek</a>
+      </div>
+      <ol class="fg__row" data-lb-group>
+        {s.images.map((im) => (
+          <li>
+            <a href={`#${s.slug}`} class="fg__a" data-lb aria-label={`Zvětšit: ${im.title}`}>
+              <Photo src={`gallery/${im.file}`} alt={im.title} sizes="(max-width: 860px) 80vw, 34vw" />
+            </a>
+            <p class="caption">{im.title}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  <dialog class="lb" data-lb-dialog aria-label="Zvětšená fotografie">
+    <figure><div data-lb-img></div><figcaption class="caption" data-lb-cap></figcaption></figure>
+    <div class="lb__bar">
+      <button type="button" class="btn btn--line" data-lb-prev>Předchozí</button>
+      <button type="button" class="btn btn--line" data-lb-close>Zavřít</button>
+      <button type="button" class="btn btn--line" data-lb-next>Další</button>
+    </div>
+  </dialog>
+  <CtaBlock />
+</Base>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lb-dialog]')!;
+  const box = dlg.querySelector('[data-lb-img]')!;
+  const cap = dlg.querySelector('[data-lb-cap]')!;
+  let list: HTMLAnchorElement[] = [];
+  let i = 0;
+  let opener: HTMLElement | null = null;
+  const show = (n: number) => {
+    i = (n + list.length) % list.length;
+    const pic = list[i].querySelector('picture')!.cloneNode(true) as HTMLElement;
+    pic.querySelectorAll('source').forEach((s) => s.setAttribute('sizes', '100vw'));
+    pic.querySelector('img')!.setAttribute('sizes', '100vw');
+    box.replaceChildren(pic);
+    cap.textContent = list[i].closest('li')!.querySelector('.caption')!.textContent;
+  };
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-lb]');
+    if (!a) return;
+    e.preventDefault();
+    opener = a;
+    list = [...a.closest('[data-lb-group]')!.querySelectorAll<HTMLAnchorElement>('[data-lb]')];
+    show(list.indexOf(a));
+    dlg.showModal();
+  });
+  dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
+  dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));
+  dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => opener?.focus());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+</script>
+
+<style>
+  .fg__toc { padding-bottom: clamp(40px, 5vw, 72px); }
+  .fg__toc ul { columns: 3 240px; column-gap: 32px; }
+  .fg__toc li { padding: 6px 0; break-inside: avoid; border-bottom: 1px solid var(--ink-3); }
+  .fg { padding-block: clamp(48px, 6vw, 96px); scroll-margin-top: 0; }
+  .fg__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) auto; gap: 16px 32px; align-items: baseline; margin-bottom: 24px; }
+  .fg__head h2 { font-size: clamp(2.2rem, 4.4vw, 4.4rem); }
+  .fg__row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding-inline: var(--gutter); padding-bottom: 12px; scrollbar-color: var(--steel) transparent; }
+  .fg__row li { flex: 0 0 auto; width: min(34vw, 560px); scroll-snap-align: start; }
+  .fg__row :global(img) { width: 100%; height: auto; max-height: 420px; object-fit: contain; background: var(--ink); }
+  .fg__a { display: block; cursor: zoom-in; }
+  .lb { width: min(1000px, 100vw - 24px); max-width: none; padding: 16px; border: 0; background: var(--ink); color: var(--on-ink); }
+  .lb::backdrop { background: rgb(0 0 0 / .85); }
+  .lb :global(img) { width: auto; max-width: 100%; max-height: calc(100dvh - 180px); margin-inline: auto; }
+  .lb__bar { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+  .lb__bar .btn { width: auto; min-height: 44px; font-size: 1.05rem; }
+  @media (max-width: 860px) {
+    .fg__head { grid-template-columns: 1fr; }
+    .fg__row li { width: 80vw; }
+  }
+</style>

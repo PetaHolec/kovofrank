@@ -1,0 +1,21 @@
+# Složka /api: z webu je dostupný jen poptavka.php.
+# Blokuje config*, *.log, .htaccess i cokoli dalšího. Direktivy php_value tu záměrně nejsou
+# (na části hostingů způsobí chybu 500); limity PHP viz docs/poptavka-nasazeni.md.
+# Pozor: server s hlavičkou openresty (nginx) .htaccess nemusí číst. Ochranu proto drží
+# i samotné PHP (konstanta v config.php, konfigurace mimo webroot). Ověření je v dokumentaci.
+
+<IfModule mod_authz_core.c>
+  Require all denied
+  <Files "poptavka.php">
+    Require all granted
+  </Files>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+  Order deny,allow
+  Deny from all
+  <Files "poptavka.php">
+    Order allow,deny
+    Allow from all
+  </Files>
+</IfModule>

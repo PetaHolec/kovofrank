@@ -1,0 +1,300 @@
+---
+/**
+ * Poptávkový formulář. Bez JS jde o běžný multipart POST na /api/poptavka.php
+ * (odpověď 303 na /poptavka-odeslano nebo /poptavka-chyba). S JS ho src/scripts/inquiry.ts
+ * rozšíří o drop zónu, kontrolu polí, průběh nahrávání a výsledek přímo na stránce.
+ * Texty: docs/texty.md, sekce „Poptávka (/poptavka)“. Limity musí sedět s config.php.
+ */
+import { firm, u, preview } from '../lib/site';
+
+const types = [
+  'Nevím, posuďte', 'Soustružení', 'Frézování', 'Kusová a malosériová výroba',
+  'Vývoj a výroba prototypů', 'Zámečnické práce', 'Jemné pískování',
+  'Konstrukční spolupráce', 'Technologické poradenství',
+];
+const materials = [
+  'Dle výkresu', 'Ocel', 'Nerezová ocel', 'Titan', 'Mosaz', 'Bronz', 'Měď',
+  'Hliníková slitina', 'Plast', 'Jiný materiál', 'Zatím nevím',
+];
+const maxFiles = 5;
+const maxTotal = 15 * 1024 * 1024;
+const maxFile = 15 * 1024 * 1024;
+const mailto = `mailto:${firm.email}`;
+---
+<div class="pf" data-inquiry data-max-files={maxFiles} data-max-total={maxTotal} data-max-file={maxFile} data-recipient={firm.email}>
+  <form class="pf-form" method="post" action={u('/api/poptavka.php')} enctype="multipart/form-data" accept-charset="UTF-8" data-form>
+    <div class="pf-summary" data-summary aria-live="polite" tabindex="-1"></div>
+
+    {preview && (
+      <p class="pf-preview" role="note"><strong>Náhledová verze webu.</strong> Tady formulář poptávky neodesílá. Výkres pošlete na <a class="link" href={mailto}>{firm.email}</a> nebo volejte <a class="link num nowrap" href={firm.phoneHref}>{firm.phone}</a>.</p>
+    )}
+
+    <div class="pf-ref" data-ref hidden>
+      <p><span class="pf-ref-label">Podobný výrobek:</span> <strong data-ref-title></strong></p>
+      <button type="button" class="pf-textbtn" data-ref-remove>Odebrat</button>
+    </div>
+    <input type="hidden" name="vyrobek" value="" data-ref-input />
+
+    <fieldset class="pf-group">
+      <legend>Co potřebujete vyrobit</legend>
+      <div class="pf-grid">
+        <div class="pf-field pf-full" data-upload>
+          <label class="pf-label" for="pf-vykres">Výkres nebo 3D model</label>
+          <p class="pf-hint" id="pf-vykres-hint">Výkres v PDF nebo DXF. 3D model ve STEP nebo STP. Můžete nahrát až {maxFiles} souborů, celkem do 15&nbsp;MB. Jiný formát pošlete na <a class="link" href={mailto}>{firm.email}</a>.</p>
+          <div class="pf-drop" data-drop>
+            <input id="pf-vykres" name="vykres[]" type="file" multiple accept=".pdf,.step,.stp,.dxf,application/pdf" aria-describedby="pf-vykres-hint" data-label="Výkres nebo 3D model" />
+            <p class="pf-drop-text" aria-hidden="true">Přetáhněte soubory sem, nebo klikněte a vyberte je.</p>
+          </div>
+          <ul class="pf-files" data-files aria-label="Vybrané soubory" hidden></ul>
+          <p class="pf-files-total" data-files-total hidden></p>
+          <p class="sr-only" data-files-status aria-live="polite"></p>
+          <p class="pf-error" id="pf-vykres-err" hidden></p>
+        </div>
+
+        <div class="pf-field pf-full">
+          <label class="pf-label" for="pf-popis">Popis dílu</label>
+          <p class="pf-hint" id="pf-popis-hint">Funkce dílu, rozměry, závity, povrch. Bez výkresu je popis povinný.</p>
+          <textarea id="pf-popis" name="popis" rows="6" data-max="5000" aria-describedby="pf-popis-hint" data-label="Popis dílu"></textarea>
+          <p class="pf-error" id="pf-popis-err" hidden></p>
+        </div>
+
+        <div class="pf-field">
+          <label class="pf-label" for="pf-typ">Služba</label>
+          <p class="pf-hint" id="pf-typ-hint">Vyberte, co poptáváte.</p>
+          <select id="pf-typ" name="typ_vyroby" aria-describedby="pf-typ-hint" data-label="Služba">
+            {types.map((t, i) => <option value={t} selected={i === 0}>{t}</option>)}
+          </select>
+          <p class="pf-error" id="pf-typ-err" hidden></p>
+        </div>
+
+        <div class="pf-field">
+          <label class="pf-label" for="pf-material">Materiál</label>
+          <p class="pf-hint" id="pf-material-hint">Když materiál nevíte, vyberte „Zatím nevím“.</p>
+          <select id="pf-material" name="material" aria-describedby="pf-material-hint" data-label="Materiál">
+            {materials.map((m, i) => <option value={m} selected={i === 0}>{m}</option>)}
+          </select>
+          <p class="pf-error" id="pf-material-err" hidden></p>
+        </div>
+
+        <div class="pf-field">
+          <label class="pf-label" for="pf-mnozstvi">Počet kusů</label>
+          <p class="pf-hint" id="pf-mnozstvi-hint">Napište počet. U opakované výroby napište i počet kusů v další sérii.</p>
+          <input id="pf-mnozstvi" name="mnozstvi" type="text" maxlength="120" autocomplete="off" aria-describedby="pf-mnozstvi-hint" data-label="Počet kusů" />
+          <p class="pf-error" id="pf-mnozstvi-err" hidden></p>
+        </div>
+
+        <div class="pf-field">
+          <label class="pf-label" for="pf-termin">Kdy díly potřebujete</label>
+          <p class="pf-hint" id="pf-termin-hint">Datum nebo období.</p>
+          <input id="pf-termin" name="termin" type="text" maxlength="120" autocomplete="off" aria-describedby="pf-termin-hint" data-label="Kdy díly potřebujete" />
+          <p class="pf-error" id="pf-termin-err" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="pf-group">
+      <legend>Kontakt</legend>
+      <div class="pf-grid">
+        <div class="pf-field">
+          <label class="pf-label" for="pf-jmeno">Jméno a příjmení <span class="pf-req">povinné</span></label>
+          <input id="pf-jmeno" name="jmeno" type="text" required maxlength="120" autocomplete="name" enterkeyhint="next" data-label="Jméno a příjmení" />
+          <p class="pf-error" id="pf-jmeno-err" hidden></p>
+        </div>
+
+        <div class="pf-field">
+          <label class="pf-label" for="pf-email">E-mail <span class="pf-req">povinné</span></label>
+          <p class="pf-hint" id="pf-email-hint">Na tuto adresu vám odpovíme.</p>
+          <input id="pf-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" enterkeyhint="next" aria-describedby="pf-email-hint" data-label="E-mail" />
+          <p class="pf-error" id="pf-email-err" hidden></p>
+        </div>
+
+        <div class="pf-field">
+          <label class="pf-label" for="pf-firma">Firma</label>
+          <p class="pf-hint" id="pf-firma-hint">Vyplňte, pokud poptáváte za firmu.</p>
+          <input id="pf-firma" name="firma" type="text" maxlength="160" autocomplete="organization" enterkeyhint="next" aria-describedby="pf-firma-hint" data-label="Firma" />
+          <p class="pf-error" id="pf-firma-err" hidden></p>
+        </div>
+
+        <div class="pf-field">
+          <label class="pf-label" for="pf-telefon">Telefon</label>
+          <p class="pf-hint" id="pf-telefon-hint">Hodí se, když potřebujeme k výkresu něco doplnit.</p>
+          <input id="pf-telefon" name="telefon" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" enterkeyhint="done" aria-describedby="pf-telefon-hint" data-label="Telefon" />
+          <p class="pf-error" id="pf-telefon-err" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="pf-hp" aria-hidden="true">
+      <label for="pf-url">Toto pole nechte prázdné</label>
+      <input id="pf-url" name="url_stranky" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="pf-failure" data-failure role="alert" tabindex="-1" hidden>
+      <h2 class="pf-failure-title" data-failure-title>Poptávka se neodeslala.</h2>
+      <p data-failure-text></p>
+      <p class="pf-failure-contact">
+        <a class="btn btn--line" href={firm.phoneHref}>Zavolat na {firm.phone}</a>
+        <a class="link" href={mailto}>{firm.email}</a>
+      </p>
+    </div>
+
+    <div class="pf-submit">
+      <p class="pf-note">Údaje použijeme ke zpracování poptávky. Podrobnosti najdete v části <a class="link" href={u('/ochrana-osobnich-udaju')}>Ochrana osobních údajů</a>.</p>
+      <div class="pf-submit-row">
+        <button class="btn btn--cut" type="submit" data-submit>Odeslat poptávku</button>
+        <div class="pf-progress" data-progress hidden>
+          <progress max="100" value="0" data-progress-bar aria-label="Průběh nahrávání"></progress>
+          <span class="num" data-progress-text>0 %</span>
+          <button type="button" class="pf-textbtn" data-cancel>Zrušit</button>
+        </div>
+      </div>
+      <p class="pf-status" data-status role="status" tabindex="-1"></p>
+    </div>
+  </form>
+
+  <section class="pf-success" data-success hidden aria-labelledby="pf-success-title">
+    <h2 id="pf-success-title" tabindex="-1">Poptávku máme.</h2>
+    <p>Přečteme ji a ozveme se vám na uvedený e-mail nebo telefon. Pokud potřebujete něco doplnit, napište na <a class="link" href={mailto}>{firm.email}</a>.</p>
+    <dl class="pf-recap" data-recap></dl>
+    <div class="pf-actions">
+      <button type="button" class="btn btn--cut" data-again>Odeslat další poptávku</button>
+      <a class="btn btn--line" href={u('/')}>Přejít na úvodní stránku</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import '../scripts/inquiry';
+</script>
+
+<style>
+  .pf { container-type: inline-size; color: var(--on-ink); color-scheme: dark; }
+  .pf [hidden] { display: none !important; }
+
+  .pf-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pf-group + .pf-group { margin-top: clamp(48px, 6vw, 80px); }
+  .pf-group legend { padding: 0; margin-bottom: 28px; font: 800 clamp(1.75rem, 2.8vw, 2.75rem)/1.1 var(--display); }
+
+  .pf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px clamp(20px, 2.4vw, 40px); align-items: start; }
+  @container (min-width: 660px) {
+    .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-full { grid-column: 1 / -1; }
+    /* Popisek, nápověda, pole a chyba ve dvojici sloupců na stejné výšce, i když nápověda chybí */
+    @supports (grid-template-rows: subgrid) {
+      .pf-field:not(.pf-full) { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+      .pf-field:not(.pf-full) > .pf-label { grid-row: 1; }
+      .pf-field:not(.pf-full) > .pf-hint { grid-row: 2; }
+      .pf-field:not(.pf-full) > input, .pf-field:not(.pf-full) > select { grid-row: 3; }
+      .pf-field:not(.pf-full) > .pf-error { grid-row: 4; }
+    }
+  }
+
+  .pf-field { display: flex; flex-direction: column; min-width: 0; }
+  .pf-label { font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+  .pf-req { margin-left: .4em; font-weight: 400; font-size: .9rem; color: var(--muted); }
+  .pf-hint { margin: 4px 0 0; font-size: .95rem; line-height: 1.4; color: var(--muted); max-width: 60ch; }
+
+  .pf input:not([type="file"]):not([type="hidden"]), .pf select, .pf textarea {
+    width: 100%; min-height: 52px; margin-top: 10px; padding: 12px 14px;
+    background: var(--ink-2); color: var(--on-ink); border: 1px solid var(--steel); border-radius: 0;
+    font-size: 1.05rem; line-height: 1.4; transition: border-color .15s linear;
+  }
+  .pf textarea { min-height: 168px; resize: vertical; }
+  .pf select {
+    appearance: none; padding-right: 44px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a5aaae' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+  }
+  .pf option { background: var(--ink-2); color: var(--on-ink); }
+  .pf input:not([type="file"]):hover, .pf select:hover, .pf textarea:hover { border-color: var(--muted); }
+  .pf input:focus-visible, .pf select:focus-visible, .pf textarea:focus-visible { outline: 2px solid var(--cut); outline-offset: 0; border-color: var(--cut); }
+  .pf [aria-invalid="true"] { border-color: var(--error) !important; }
+  .pf-error { margin: 8px 0 0; color: var(--error); font-size: .95rem; line-height: 1.4; }
+
+  /* Soubory: bez JS běžný input, s JS drop zóna (input zůstává pod ní kvůli přístupnosti) */
+  .pf-drop { margin-top: 12px; }
+  .pf-drop input[type="file"] { max-width: 100%; font-size: 1rem; color: var(--muted); }
+  .pf-drop input[type="file"]::file-selector-button {
+    min-height: 52px; margin-right: 14px; padding: 0 20px; border: 1px solid var(--steel); border-radius: 0;
+    background: var(--ink-3); color: var(--on-ink); font: 600 1rem var(--body); cursor: pointer;
+  }
+  .pf-drop-text { display: none; }
+  :global(html.js) .pf-drop {
+    position: relative; display: grid; place-items: center; min-height: 132px; padding: 24px;
+    border: 1px dashed var(--steel); background: var(--ink-2); text-align: center; cursor: pointer;
+    transition: border-color .15s linear, background-color .15s linear;
+  }
+  :global(html.js) .pf-drop input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  :global(html.js) .pf-drop-text { display: block; margin: 0; max-width: 40ch; color: var(--on-ink); pointer-events: none; }
+  :global(html.js) .pf-drop:hover { border-color: var(--muted); }
+  :global(html.js) .pf-drop:focus-within { outline: 2px solid var(--cut); outline-offset: 0; border-style: solid; }
+  :global(html.js) .pf-drop.is-over { border-style: solid; border-color: var(--on-ink); background: var(--ink-3); }
+  :global(html.js) .pf-drop.is-invalid { border-color: var(--error); }
+
+  .pf-files { margin-top: 12px; border-top: 1px solid var(--ink-3); }
+  /* Prvky vytvořené skriptem nemají atribut scope, proto :global() pod .pf */
+  .pf-files :global(li) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 18px; padding: 12px 0; border-bottom: 1px solid var(--ink-3); }
+  .pf-files :global(.pf-file-name) { overflow-wrap: anywhere; }
+  .pf-files :global(.pf-file-size) { color: var(--muted); white-space: nowrap; }
+  .pf-files :global(.pf-file-msg) { grid-column: 1 / -1; margin: 0; color: var(--error); font-size: .95rem; }
+  .pf-files :global(.is-rejected .pf-file-name) { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .pf-files-total { margin: 10px 0 0; color: var(--muted); font-size: .95rem; }
+
+  .pf :global(.pf-textbtn) {
+    min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; color: var(--on-ink);
+    font-size: 1rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  }
+  .pf :global(.pf-textbtn:hover) { color: var(--cut); }
+  .pf :global(.pf-textbtn:disabled) { color: var(--steel); cursor: default; }
+
+  .pf-ref {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+    margin-bottom: clamp(32px, 4vw, 48px); padding: 14px 18px; border: 1px solid var(--steel); background: var(--ink-2);
+  }
+  .pf-ref p { margin: 0; }
+  .pf-ref-label { color: var(--muted); }
+
+  .pf-summary:not(:empty) { margin-bottom: 36px; padding: 18px 20px; border: 1px solid var(--error); border-left-width: 4px; }
+  .pf-summary :global(p) { margin: 0 0 8px; font-weight: 600; }
+  .pf-summary :global(ul) { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .pf-summary :global(a) { color: var(--error); }
+  .pf-summary:focus { outline: none; }
+
+  .pf-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .pf-failure { margin-top: clamp(40px, 5vw, 64px); padding: 22px 24px; border: 1px solid var(--error); border-left-width: 4px; }
+  .pf-failure:focus { outline: none; }
+  .pf-failure-title { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin-bottom: 10px; }
+  .pf-failure-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 16px; }
+
+  .pf-submit { margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--ink-3); }
+  .pf-failure + .pf-submit { margin-top: 28px; }
+  .pf-note { font-size: .95rem; color: var(--muted); }
+  .pf-preview .nowrap { white-space: nowrap; }
+  .pf-preview { margin-bottom: 28px; padding: 14px 18px; border-left: 3px solid var(--cut); background: rgba(242, 140, 40, .08); line-height: 1.5; }
+  .pf-submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 20px; }
+  .pf-submit-row .btn:disabled { cursor: progress; background: var(--ink-3); color: var(--muted); }
+  .pf-progress { display: flex; align-items: center; gap: 14px; flex: 1 1 260px; }
+  .pf-progress progress { flex: 1; height: 6px; appearance: none; border: 0; background: var(--ink-3); }
+  .pf-progress progress::-webkit-progress-bar { background: var(--ink-3); }
+  .pf-progress progress::-webkit-progress-value { background: var(--on-ink); }
+  .pf-progress progress::-moz-progress-bar { background: var(--on-ink); }
+  .pf-status { margin: 14px 0 0; color: var(--muted); }
+  .pf-status:empty { margin: 0; }
+  .pf-status:focus { outline: none; }
+
+  .pf-success h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); margin-bottom: 20px; }
+  .pf-success h2:focus { outline: none; }
+  .pf-recap { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 0 24px; margin: 32px 0 0; max-width: 760px; }
+  .pf-recap :global(dt), .pf-recap :global(dd) { margin: 0; padding: 10px 0; border-top: 1px solid var(--ink-3); }
+  .pf-recap :global(dt) { color: var(--muted); }
+  .pf-recap :global(dd) { overflow-wrap: anywhere; }
+  .pf-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+  @container (max-width: 480px) {
+    .pf-recap { grid-template-columns: minmax(0, 1fr); }
+    .pf-recap :global(dd) { padding-top: 0; border-top: 0; }
+    .pf-files :global(li) { grid-template-columns: minmax(0, 1fr) auto; }
+    .pf-files :global(.pf-textbtn) { grid-column: 1 / -1; justify-self: start; }
+  }
+</style>

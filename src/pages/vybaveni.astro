@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import MachineEnvelopes from '../components/MachineEnvelopes.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+
+const lathes = [
+  {
+    id: 'sv18ra', name: 'SV18RA', kind: 'Soustruh', maker: 'TOS Trenčín', photo: 'site/vybaveni-soustruhy-1.jpg',
+    use: 'Soustružení větších dílů a tyčového materiálu, přesné obrábění v kleštinách do Ø25 mm.',
+    make: 'Díly do Ø380 mm a točné délky 750 mm. Díly z tyčí do průměru 41,5 mm, délka tyčí cca do 4 m. Jednochodé i vícechodé závity, kužely, dlouhé kužely a kuželové závity strojním posuvem.',
+    params: [['Točná délka', '750 mm'], ['Obrábění', 'do Ø380 mm'], ['Průměr vřetena', 'Ø41,5 mm'], ['Kleštinové upínání', 'do Ø25 mm, krok 0,5 mm']],
+  },
+  {
+    id: 'mn80a', name: 'MN80A', kind: 'Soustruh', maker: 'TOS Čelákovice', photo: 'site/vybaveni-soustruhy-2.jpg',
+    use: 'Především malé přesné součástky a výrobky.',
+    make: 'Malé přesné součástky do přístrojů, strojů a zařízení. Osky, šrouby a kombinované hřídele. Nástroje a mikronástroje.',
+    params: [['Točná délka', '300 mm'], ['Obrábění', 'do Ø90 mm'], ['Nejmenší průměr', 'Ø0,5 mm'], ['Otáčky', 'do 2000 min⁻¹'], ['Upínání', '4 a 3čelisťové sklíčidlo, stromečkové a hrníčkové kleštiny']],
+  },
+];
+const mills = [
+  {
+    id: 'fv32', name: 'FV32', kind: 'Nástrojářská frézka', maker: 'TOS Kuřim', photo: 'site/vybaveni-frezky-1.jpg',
+    use: 'Frézování kovových i nekovových materiálů do rozměru 370 × 170 × 320 mm. Jiné rozměry po konzultaci.',
+    make: 'Hřídele, drážky, šestihrany, matice a šrouby s různými typy závitů.',
+    params: [['Rozměr obrobku', '370 × 170 × 320 mm'], ['Materiály', 'kovové i nekovové'], ['Příslušenství', 'kompletní']],
+  },
+  {
+    id: 'fn22', name: 'FN22', kind: 'Univerzální frézka', maker: 'TOS Žebrák', photo: 'site/vybaveni-frezky-2.jpg',
+    use: 'Frézování s vertikálním a horizontálním posuvem a obrážení.',
+    make: 'Víceosé (víceúhlové) výrobky a součástky na 3osém výklopném stole. Například modely ze dřeva nebo duralu pro vakuové tvarování plastů.',
+    params: [['Posuv', 'vertikální a horizontální'], ['Další operace', 'obrážení'], ['Příslušenství', '3osý výklopný stůl']],
+  },
+  {
+    id: 'fhu17', name: 'FHU17', kind: 'Frézka', maker: 'TOS Žebrák', photo: null,
+    use: 'Vertikální a horizontální obrábění s výklopným vřetenem.',
+    make: 'Převážně součástky pro zdravotnické přístroje a dentální implantáty s příslušenstvím.',
+    params: [['Obrábění', 'vertikální a horizontální'], ['Vřeteno', 'výklopné'], ['Upínání', 'kleštinové, nástroje i obrobky']],
+  },
+];
+---
+<Base
+  title="Stroje: soustruhy SV18RA, MN80A, frézky FV32, FN22, FHU17 | Kovovýroba Jiří Frank"
+  description="Parametry našich strojů: točná délka 750 mm, obrábění do Ø380 mm, frézování do 370 × 170 × 320 mm, 3osý výklopný stůl."
+>
+  <PageHead title="Vybavení" lead="Obrábíme na vlastních strojích: 2 konvenční soustruhy a 3 konvenční frézky. Soustruhy pokryjí výrobky od Ø0,5 mm do Ø380 mm, největší točná délka je 750 mm. Frézky obrábějí vertikálním i horizontálním způsobem. Ke strojům máme kompletní příslušenství." />
+
+  <section class="section vb__env" aria-label="Pracovní rozsahy">
+    <div class="wrap"><MachineEnvelopes /></div>
+  </section>
+
+  {[{ h: 'Soustruhy', list: lathes, paper: true }, { h: 'Frézky', list: mills, paper: false }].map((g) => (
+    <section class:list={['section', { 'on-paper': g.paper, 'on-ink-2': !g.paper }]} aria-labelledby={`vb-${g.h}`}>
+      <div class="wrap">
+        <h2 id={`vb-${g.h}`} class="vb__h">{g.h}</h2>
+        {g.list.map((m) => (
+          <article class="vb" id={m.id}>
+            <div class="vb__id">
+              <h3 class="vb__name">{m.name}</h3>
+              <p class="vb__kind">{m.kind}, {m.maker}</p>
+              {m.photo && (
+                <figure class="vb__ph">
+                  <Photo src={m.photo} alt="Detail obrábění v naší dílně" sizes="294px" />
+                </figure>
+              )}
+            </div>
+            <div class="vb__body">
+              <p class="vb__use">{m.use}</p>
+              <p><strong>Co na něm vyrábíme:</strong> {m.make}</p>
+            </div>
+            <table class="specs vb__specs">
+              <caption class="sr-only">Parametry {m.name}</caption>
+              <tbody>{m.params.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+            </table>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+  <CtaBlock />
+</Base>
+
+<style>
+  .vb__env { padding-top: 0; }
+  .vb__h { margin-bottom: clamp(24px, 3vw, 48px); }
+  .vb { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 56px); padding-block: clamp(28px, 3vw, 48px); border-top: 1px solid var(--ink-3); scroll-margin-top: 24px; }
+  .on-paper .vb { border-top-color: #cfcec8; }
+  .vb__name { font-size: clamp(3rem, 6vw, 6rem); line-height: 1.1; }
+  .vb__kind { margin-top: 8px; color: var(--muted); }
+  .on-paper .vb__kind { color: var(--text-2); }
+  .vb__ph { margin-top: 20px; max-width: 294px; }
+  .vb__use { font-size: 1.25rem; line-height: 1.4; }
+  .vb__specs td { white-space: normal; }
+  @media (max-width: 960px) {
+    .vb { grid-template-columns: 1fr 1fr; }
+    .vb__specs { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) { .vb { grid-template-columns: 1fr; } }
+</style>

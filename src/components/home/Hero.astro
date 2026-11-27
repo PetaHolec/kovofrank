@@ -1,0 +1,79 @@
+---
+import { u } from '../../lib/site';
+import Photo from '../Photo.astro';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <h1 id="hero-title">Přesnost, která dává tvar vašim nápadům.</h1>
+      <p class="lead">Zakázkové obrábění kovů, soustružení, frézování a výroba přesných součástí v&nbsp;Brně.</p>
+      <div class="hero__cta">
+        <a class="btn btn--cut" href={u('/poptavka')}>Nezávazně poptat výrobu</a>
+        <a class="btn btn--line" href={u('/produkty')}>Prohlédnout naše výrobky</a>
+      </div>
+    </div>
+
+    <figure class="hero__photo">
+      <Photo
+        src="gallery/dvouchody-trapezovy-zavit-levy-d65mm-3.jpg"
+        alt="Soustružení dílu, kolem nože leží třísky a stoupá mlha chladicí kapaliny"
+        sizes="(max-width: 860px) 100vw, 640px"
+        priority
+      />
+      <figcaption><span class="num">d 65 mm</span> Dvouchodý levý trapézový závit, soustružení</figcaption>
+    </figure>
+
+    <dl class="limits">
+      <div><dt>Průměr soustružení</dt><dd class="num">Ø&nbsp;0,5–380&nbsp;mm</dd></div>
+      <div><dt>Točná délka</dt><dd class="num">až 750&nbsp;mm</dd></div>
+      <div><dt>Frézovaný obrobek</dt><dd class="num">370×170×320&nbsp;mm</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--ink); }
+  .hero__in {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 96px);
+    align-items: end; min-height: min(100svh, 1000px);
+    padding-top: calc(var(--header-h) + clamp(32px, 6vh, 72px)); padding-bottom: clamp(24px, 4vh, 40px);
+  }
+
+  h1 { font-size: clamp(3.4rem, min(7.4vw, 14svh), 8.6rem); line-height: 1.1; margin-bottom: .3em; }
+  .hero__text .lead { max-width: 34ch; margin-bottom: 26px; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .hero__photo { margin: 0; align-self: end; width: 100%; max-width: 640px; justify-self: end; }
+  .hero__photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hero__photo figcaption { display: flex; gap: 12px; align-items: baseline; padding-top: 10px; font-size: .92rem; color: var(--muted); border-top: 2px solid var(--cut); margin-top: 0; }
+  .hero__photo figcaption .num { color: var(--on-ink); white-space: nowrap; }
+
+  .limits {
+    grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+    margin: clamp(40px, 7vh, 80px) 0 0; padding-top: 16px; border-top: 1px solid var(--ink-3);
+  }
+  .limits dt { font-size: .95rem; color: var(--muted); }
+  .limits dd { margin: 4px 0 0; font-size: clamp(1.2rem, 1.9vw, 1.9rem); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    h1 { animation: rise .7s var(--ease) both; }
+    .hero__photo :global(img) { animation: reveal .9s var(--ease) .15s both; }
+    .hero__cta, .limits { animation: fade .4s linear .5s both; }
+  }
+  @keyframes rise { from { transform: translateY(.12em); opacity: .001; } to { transform: none; opacity: 1; } }
+  @keyframes reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes fade { from { opacity: .001; } to { opacity: 1; } }
+
+  @media (max-width: 1100px) and (min-width: 861px) {
+    h1 { font-size: clamp(3.2rem, 6.6vw, 6rem); }
+  }
+
+  @media (max-width: 860px) {
+    .hero__in { display: block; min-height: 0; padding-top: calc(var(--header-h) + 28px); }
+    h1 { font-size: clamp(3rem, 15.5vw, 6.4rem); }
+    .hero__photo { max-width: none; margin-top: 36px; }
+    .limits { display: block; margin-top: 28px; border-top: 0; padding: 0; }
+    .limits > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--ink-3); }
+    .limits dd { font-size: 1.2rem; margin: 0; }
+  }
+</style>

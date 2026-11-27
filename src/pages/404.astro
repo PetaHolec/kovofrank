@@ -1,0 +1,26 @@
+---
+import { u } from '../lib/site';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Stránka nenalezena | Kovovýroba Jiří Frank" description="Stránka na této adrese neexistuje." noindex>
+  <section class="nf">
+    <div class="wrap">
+      <h1 class="page-title">Tuhle stránku jsme nenašli.</h1>
+      <p class="lead">Adresa je chybná, nebo stránka na novém webu už není. Pokračujte některým z odkazů.</p>
+      <ul class="nf__links">
+        <li><a href={u('/')}>Přejít na úvodní stránku</a></li>
+        <li><a href={u('/produkty')}>Zobrazit výrobky</a></li>
+        <li><a href={u('/sluzby')}>Zobrazit služby</a></li>
+      </ul>
+      <a class="btn btn--cut" href={u('/poptavka')}>Nezávazně poptat výrobu</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-top: calc(var(--header-h) + clamp(56px, 10vw, 160px)); padding-bottom: var(--section); }
+  .nf .lead { margin: 24px 0 32px; }
+  .nf__links { margin-bottom: 32px; border-top: 1px solid var(--ink-3); max-width: 640px; }
+  .nf__links li { border-bottom: 1px solid var(--ink-3); }
+  .nf__links a { display: block; padding: 14px 0; font: 800 2rem/1.1 var(--display); text-decoration: none; }
+  .nf__links a:hover { color: var(--cut); }
+</style>

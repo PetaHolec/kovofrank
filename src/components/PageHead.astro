@@ -1,0 +1,33 @@
+---
+import { u } from '../lib/site';
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: { href: string; label: string }[];
+  paper?: boolean;
+}
+const { title, lead, crumbs = [], paper = false } = Astro.props;
+---
+<header class:list={['ph', { 'on-paper': paper }]}>
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="ph__crumbs" aria-label="Drobečková navigace">
+        <ol>
+          <li><a class="link" href={u('/')}>Úvod</a></li>
+          {crumbs.map((c) => <li><a class="link" href={c.href}>{c.label}</a></li>)}
+        </ol>
+      </nav>
+    )}
+    <h1 class="page-title">{title}</h1>
+    {lead && <p class="lead ph__lead">{lead}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .ph { padding-top: calc(var(--header-h) + clamp(40px, 7vw, 112px)); padding-bottom: clamp(40px, 5vw, 80px); }
+  .ph__crumbs ol { display: flex; flex-wrap: wrap; gap: 6px 0; margin-bottom: 20px; font-size: .95rem; color: var(--muted); }
+  .on-paper .ph__crumbs ol { color: var(--text-2); }
+  .ph__crumbs li + li::before { content: '/'; margin-inline: 10px; opacity: .6; }
+  .ph__lead { margin-top: clamp(20px, 3vw, 36px); max-width: 52ch; }
+</style>

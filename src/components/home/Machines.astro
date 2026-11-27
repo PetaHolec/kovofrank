@@ -1,0 +1,48 @@
+---
+import { u } from '../../lib/site';
+import MachineEnvelopes from '../MachineEnvelopes.astro';
+const rows = [
+  { name: 'SV18RA', kind: 'soustruh', maker: 'TOS Trenčín', spec: 'Ø 380 mm, točná délka 750 mm' },
+  { name: 'MN80A', kind: 'soustruh', maker: 'TOS Čelákovice', spec: 'Ø 90 mm, točná délka 300 mm' },
+  { name: 'FV32', kind: 'nástrojářská frézka', maker: 'TOS Kuřim', spec: 'obrobek 370 × 170 × 320 mm' },
+  { name: 'FN22', kind: 'univerzální frézka', maker: 'TOS Žebrák', spec: '3osý výklopný stůl, obrážení' },
+  { name: 'FHU17', kind: 'frézka', maker: 'TOS Žebrák', spec: 'výklopné vřeteno, kleštinové upínání' },
+];
+---
+<section class="mach section" aria-labelledby="mach-h">
+  <div class="wrap">
+    <div class="mach__head">
+      <h2 id="mach-h">2 soustruhy a 3 frézky</h2>
+      <p class="lead muted">Obrábíme na vlastních konvenčních strojích TOS s kompletním příslušenstvím.</p>
+    </div>
+    <MachineEnvelopes />
+    <table class="specs mach__table">
+      <caption class="sr-only">Přehled strojů</caption>
+      <thead class="sr-only"><tr><th scope="col">Stroj</th><th scope="col">Výrobce</th><th scope="col">Rozsah</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row"><span class="mach__name">{r.name}</span> {r.kind}</th>
+            <td class="mach__maker">{r.maker}</td>
+            <td>{r.spec}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <a class="link" href={u('/vybaveni')}>Zobrazit stroje a jejich parametry</a>
+  </div>
+</section>
+
+<style>
+  .mach__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+  .mach__table { margin: clamp(40px, 5vw, 72px) 0 24px; }
+  .mach__table th { color: var(--on-ink); }
+  .mach__name { font: 800 1.6rem/1.1 var(--display); margin-right: 8px; }
+  .mach__maker { font-family: var(--body) !important; font-size: 1rem !important; color: var(--muted); text-align: left !important; }
+  @media (max-width: 860px) {
+    .mach__head { grid-template-columns: 1fr; }
+    .mach__table tr { display: grid; grid-template-columns: 1fr; padding-block: 10px; }
+    .mach__table tr + tr { border-top: 1px solid var(--ink-3); }
+    .mach__table tr > * { border: 0 !important; padding: 2px 0; text-align: left !important; white-space: normal; }
+  }
+</style>

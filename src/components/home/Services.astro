@@ -1,0 +1,83 @@
+---
+import { u } from '../../lib/site';
+import Photo from '../Photo.astro';
+/* Služby s vahou podle významu: dvě hlavní technologie velké, dvě střední, čtyři doplňkové jako věty. */
+const main = [
+  { href: u('/sluzby/soustruzeni'), title: 'Soustružení', photo: 'gallery/vyroba-ctyrchodeho-zavitu-3.jpg', alt: 'Soustružení čtyřchodého závitu, nůž v drážce a ocelové třísky',
+    text: 'Díly od Ø 0,5 do Ø 380 mm, točná délka až 750 mm. Strojním posuvem jednochodé i vícechodé závity, kužely a kuželové závity.' },
+  { href: u('/sluzby/frezovani'), title: 'Frézování', photo: 'gallery/frezovani-ulozeni-pro-montaz-ventilu-2.jpg', alt: 'Frézování uložení pro montáž ventilu z plastového bloku',
+    text: 'Vertikálně i horizontálně na třech frézkách. Kovové i nekovové materiály do 370 × 170 × 320 mm, jiné rozměry po konzultaci.' },
+];
+const second = [
+  { href: u('/sluzby/kusova-a-maloseriova-vyroba'), title: 'Kusová a malosériová výroba', text: 'Jeden kus i malá série podle vašeho návrhu. Atypické díly pro stroje a zařízení, opracování odlitků.' },
+  { href: u('/sluzby/prototypy'), title: 'Vývoj a výroba prototypů', text: 'Prototypy a funkční vzorky pro výrobu. K nim přípravky, speciální nářadí a měřicí pomůcky.' },
+];
+const extra = [
+  { id: 'zamecnicke-prace', title: 'Zámečnické práce', text: 'menší ocelové konstrukce a dílčí úpravy součástí' },
+  { id: 'jemne-piskovani', title: 'Jemné pískování', text: 'sjednocení a zmatnění povrchu jemným abrazivem' },
+  { id: 'konstrukcni-spoluprace', title: 'Konstrukční spolupráce', text: 'konstrukce součástí a přípravků k jejich dokončení' },
+  { id: 'technologicke-poradenstvi', title: 'Technologické poradenství', text: 'návrh technologie výroby pro danou součást' },
+];
+---
+<section class="svc section on-ink-2" aria-labelledby="svc-h">
+  <div class="wrap">
+    <h2 id="svc-h" class="svc__h">Co pro vás vyrobíme</h2>
+
+    {main.map((s, i) => (
+      <article class:list={['svc__main', { 'svc__main--rev': i % 2 }]}>
+        <a class="svc__photo chamfer" href={s.href} tabindex="-1" aria-hidden="true">
+          <Photo src={s.photo} alt="" sizes="(max-width: 860px) 100vw, 55vw" />
+        </a>
+        <div class="svc__body">
+          <h3 class="svc__title"><a href={s.href}>{s.title}</a></h3>
+          <p>{s.text}</p>
+          <a class="link" href={s.href}>Zobrazit {s.title.toLowerCase()}</a>
+        </div>
+      </article>
+    ))}
+
+    <div class="svc__second">
+      {second.map((s) => (
+        <article>
+          <h3><a href={s.href}>{s.title}</a></h3>
+          <p class="muted">{s.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <p class="svc__extra">
+      Dále děláme{' '}
+      {extra.map((e, i) => (
+        <>
+          <a class="link" href={u(`/sluzby#${e.id}`)}>{e.title.toLowerCase()}</a> <span class="muted">({e.text})</span>{i < extra.length - 2 ? ', ' : i === extra.length - 2 ? ' a ' : '.'}
+        </>
+      ))}
+    </p>
+  </div>
+</section>
+
+<style>
+  .svc__h { margin-bottom: clamp(40px, 6vw, 96px); max-width: 12ch; }
+  .svc__main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: end; margin-bottom: clamp(56px, 8vw, 128px); }
+  .svc__main--rev { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .svc__main--rev .svc__photo { order: 2; }
+  .svc__photo { display: block; aspect-ratio: 4 / 3; max-width: 800px; overflow: hidden; background: var(--ink); }
+  .svc__photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .svc__main:hover .svc__photo :global(img) { transform: scale(1.03); }
+  .svc__title { font-size: clamp(3rem, 7vw, 7.5rem); line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; }
+  .svc__title a { text-decoration: none; }
+  .svc__title a:hover { color: var(--cut); }
+  .svc__body p { font-size: 1.15rem; margin-bottom: 14px; }
+
+  .svc__second { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 72px); padding-block: 40px; border-block: 1px solid var(--ink-3); }
+  .svc__second h3 { margin-bottom: 10px; }
+  .svc__second h3 a { text-decoration: none; }
+  .svc__second h3 a:hover { color: var(--cut); }
+  .svc__extra { margin-top: 32px; max-width: 80ch; font-size: 1.15rem; }
+
+  @media (max-width: 860px) {
+    .svc__main, .svc__main--rev { grid-template-columns: 1fr; }
+    .svc__main--rev .svc__photo { order: 0; }
+    .svc__second { grid-template-columns: 1fr; }
+  }
+</style>

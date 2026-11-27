@@ -1,0 +1,30 @@
+---
+import { Picture } from 'astro:assets';
+import { asset, widthsFor } from '../lib/images';
+
+interface Props {
+  /** Cesta v src/assets, např. "products/ozubena-kola.jpg" */
+  src: string;
+  alt: string;
+  sizes?: string;
+  priority?: boolean;
+  class?: string;
+  style?: string;
+}
+const { src, alt, sizes = '(max-width: 780px) 100vw, 50vw', priority = false, class: cls, style } = Astro.props;
+const meta = asset(src);
+---
+<Picture
+  src={meta}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  widths={widthsFor(meta)}
+  sizes={sizes}
+  quality={72}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  class={cls}
+  style={`--nw:${meta.width}px;${style ?? ''}`}
+/>

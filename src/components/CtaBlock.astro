@@ -1,0 +1,31 @@
+---
+import { firm, u } from '../lib/site';
+interface Props { title?: string; text?: string; href?: string; label?: string }
+const {
+  title = 'Pošlete výkres',
+  text = 'Přiložte výkres nebo 3D model. Napište materiál a počet kusů. Poptávka je nezávazná.',
+  href = u('/poptavka'),
+  label = 'Nezávazně poptat výrobu',
+} = Astro.props;
+---
+<section class="cta section" aria-labelledby="cta-h">
+  <div class="wrap cta__in">
+    <h2 id="cta-h" class="cta__h">{title}</h2>
+    <div class="cta__side">
+      <p class="lead">{text}</p>
+      <div class="cta__btns">
+        <a class="btn btn--cut" href={href}>{label}</a>
+        <a class="btn btn--line" href={firm.phoneHref}>Zavolat na <span class="num">{firm.phone}</span></a>
+      </div>
+      <p class="muted">Telefon zvedáme {firm.hours}.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { background: var(--ink); border-top: 1px solid var(--ink-3); }
+  .cta__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: end; }
+  .cta__h { font-size: clamp(4rem, 13vw, 14rem); line-height: 1.1; text-transform: uppercase; }
+  .cta__btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 14px; }
+  @media (max-width: 860px) { .cta__in { grid-template-columns: 1fr; } }
+</style>

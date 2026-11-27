@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /poptavka-odeslano
+Disallow: /poptavka-chyba
+
+Sitemap: https://www.kovofrank.cz/sitemap.xml

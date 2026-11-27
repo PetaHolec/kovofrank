@@ -1,0 +1,104 @@
+---
+/**
+ * Soustružení: posun stránky obrábí díl, včetně dvouchodého trapézového závitu.
+ * Plná verze: Three.js (jen pod html.motion). Jinak SVG řez osou, bez JS fotka.
+ */
+import SceneShell, { type Step } from './SceneShell.astro';
+import {
+  profileAt, sectionPath, threadPhi, helixPhase, toolAt, X_JAW, X_END, X_JOURNAL, R_THREAD, R_JOURNAL, ROOT_HALF, TAN15,
+} from '../../scripts/machining/turning-model';
+
+interface Props {
+  title?: string;
+  lead?: string;
+  steps?: Step[];
+  cta?: { href: string; label: string };
+  id?: string;
+}
+const {
+  title = 'Soustružení',
+  lead = 'Soustružíme díly od Ø0,5 mm do Ø380 mm. Největší točná délka je 750 mm. Strojním posuvem děláme jednochodé i vícechodé závity, kužely a kuželové závity.',
+  steps = [{ title: 'Hrubování' }, { title: 'Osazení' }, { title: 'Dvouchodý závit' }],
+  cta,
+  id = 'soustruzeni',
+} = Astro.props;
+
+// SVG: řez osou, měřítko 3 px/mm, nahoře zadní strana, dole strana obsluhy s nožem
+const S = 3, OX = 40 * S, OY = 210;
+const fin = profileAt(1);
+const c0 = helixPhase(0);
+const d0 = sectionPath(fin, threadPhi(1) ?? 0, c0, S, OX, OY);
+const t1 = toolAt(1);
+const X = (x: number) => OX + x * S;
+const f = (v: number) => +v.toFixed(1);
+const rough = `0,0 ${f(9.6 * S)},${f(1.7 * S)} ${f(10.3 * S)},${f(11.7 * S)} ${f(0.7 * S)},${f(10 * S)}`;
+const w1 = ROOT_HALF + 7 * TAN15;
+const thr = [[-ROOT_HALF, 0], [ROOT_HALF, 0], [w1, 7], [5, 10], [5, 36], [-5, 36], [-5, 10], [-w1, 7]].map(([x, y]) => `${f(x * S)},${f(y * S)}`).join(' ');
+const yT = OY - R_THREAD * S, yB = OY + R_THREAD * S;
+const xd = X(X_JOURNAL + 26);
+const description =
+  'Animace ukazuje soustružení kovové tyče upnuté ve sklíčidle a podepřené otočným hrotem: dva hrubovací průchody, osazení se zápichem a sražením a nakonec dvouchodý trapézový závit levý d 65 mm. Závit vzniká jako na ručním soustruhu: škrábací průchod, první chod na hloubku, mezi průchody odjezd nože a návrat, dělení o půl otáčky a druhý chod. Jde o schéma, kromě d 65 mm nejsou rozměry skutečné.';
+---
+<SceneShell
+  name="turning"
+  id={id}
+  title={title}
+  lead={lead}
+  steps={steps}
+  cta={cta}
+  description={description}
+  photo={{ src: 'gallery/dvouchody-trapezovy-zavit-levy-d65mm-7.jpg', alt: 'Díl upnutý ve sklíčidle soustruhu, pod nožem leží třísky', caption: 'Výroba dvouchodého trapézového závitu d 65 mm' }}
+>
+  <svg slot="svg" class="ms-svg ms-svg--turning" viewBox="40 70 860 310" role="img" aria-label="Schéma: řez soustruženým dílem s nožem" data-turning-svg>
+    <defs>
+      <pattern id={`${id}-hatch`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="9" class="ms-hatch" />
+      </pattern>
+      <pattern id={`${id}-hatch2`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <line x1="0" y1="0" x2="0" y2="9" class="ms-hatch ms-hatch--dim" />
+      </pattern>
+    </defs>
+    <!-- sklíčidlo: čelisti v řezu -->
+    <g class="t-chuck">
+      <rect x={X(-30)} y={OY - 100 * S / 1.6} width={25 * S} height={125 * S / 1.6} class="t-mach" />
+      <path d={`M${X(-5)} ${OY - 40 * S}h${35 * S}v${-26 * S}h${-18 * S}v${-12 * S}h${-17 * S}Z`} fill={`url(#${id}-hatch2)`} class="t-mach" />
+      <path d={`M${X(-5)} ${OY + 40 * S}h${35 * S}v${26 * S}h${-18 * S}v${12 * S}h${-17 * S}Z`} fill={`url(#${id}-hatch2)`} class="t-mach" />
+    </g>
+    <!-- otočný hrot -->
+    <path class="t-mach" d={`M${X(X_END - 8)} ${OY}L${X(X_END + 9)} ${OY - 10 * S}H${X(X_END + 16)}V${OY - 24 * S}H${X(X_END + 40)}M${X(X_END + 40)} ${OY + 24 * S}H${X(X_END + 16)}V${OY + 10 * S}H${X(X_END + 9)}Z`} fill="none" />
+    <!-- obrobek v řezu -->
+    <path data-t-part d={d0} fill={`url(#${id}-hatch)`} class="t-part" />
+    <line class="ms-axis" x1={X(X_JAW - 50)} y1={OY} x2={X(X_END + 40)} y2={OY} />
+    <!-- kóta závitu -->
+    <g class="t-dim" data-t-dim>
+      <path class="ms-thin" d={`M${X(176)} ${yT}H${xd + 8}M${X(176)} ${yB}H${xd + 8}M${xd} ${yT}V${yB}`} />
+      <path class="ms-arrow" d={`M${xd} ${yT}l-2.6 9h5.2zM${xd} ${yB}l-2.6 -9h5.2z`} />
+      <text class="ms-num" transform={`translate(${xd - 8} ${OY}) rotate(-90)`} text-anchor="middle">d 65 mm</text>
+    </g>
+    <!-- nůž ze strany obsluhy (dole) -->
+    <g data-t-tool transform={`translate(${f(X(t1.x))} ${f(OY + t1.r * S)})`}>
+      <g data-t-rough style="display:none">
+        <rect x={-6} y={14} width={16 * S - 4} height={90} class="t-tool" />
+        <polygon points={rough} class="t-insert" />
+        <polygon points={`0,0 ${f(2.2 * S)},${f(0.4 * S)} ${f(0.2 * S)},${f(3 * S)}`} class="ms-cut" />
+      </g>
+      <g data-t-thread>
+        <polygon points={thr} class="t-tool" />
+        <rect x={-5 * S} y={36 * S} width={10 * S} height={40} class="t-tool" />
+        <rect x={-ROOT_HALF * S} y={0} width={2 * ROOT_HALF * S} height={2.4} class="ms-cut" />
+      </g>
+    </g>
+    <text class="ms-num t-label" x={X(X_JAW - 2)} y={OY + R_JOURNAL * S + 160}></text>
+  </svg>
+</SceneShell>
+
+<style is:global>
+  .ms-hatch { stroke: var(--steel); stroke-width: 1.1; }
+  .ms-hatch--dim { stroke: #3d4347; }
+  .ms-svg--turning .t-part { stroke: var(--on-ink); stroke-width: 2; stroke-linejoin: round; }
+  .ms-svg--turning .t-mach { stroke: var(--steel); stroke-width: 1.4; }
+  .ms-svg--turning .t-tool { fill: var(--ink-3); stroke: var(--muted); stroke-width: 1.2; }
+  .ms-svg--turning .t-insert { fill: #3a4044; stroke: var(--muted); stroke-width: 1.2; }
+  .ms-svg--turning .t-chuck rect { fill: var(--ink-2); }
+  .ms-svg--turning .ms-num { font-size: 26px; stroke-width: 6px; }
+</style>

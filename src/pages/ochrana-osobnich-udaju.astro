@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { firm } from '../lib/site';
+/* NÁVRH: před zveřejněním musí text zkontrolovat právník a doplnit značky [DOPLNIT]. */
+---
+<Base title="Ochrana osobních údajů | Kovovýroba Jiří Frank" description="Jak zpracováváme osobní údaje z poptávkového formuláře, na jakém základě a jaká máte práva." paperHeader>
+  <div class="on-paper gd">
+    <PageHead paper title="Ochrana osobních údajů" lead="Tato stránka popisuje, jak zpracováváme osobní údaje, které nám pošlete přes poptávkový formulář." />
+    <div class="wrap gd__body">
+      <h2>Správce</h2>
+      <p>{firm.legal}<br>{firm.street}, {firm.zip} {firm.city} – {firm.district}<br>IČ: 163 22 665<br>E-mail: <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a><br>Telefon: {firm.phone}</p>
+      <h2>Jaké údaje zpracováváme</h2>
+      <p>Jméno a příjmení, firmu, e-mail, telefon a obsah poptávky. Dále přiložené soubory a osobní údaje, které obsahují, například jméno na výkresu.</p>
+      <h2>Účel</h2>
+      <p>Údaje používáme, abychom poptávku vyřídili, připravili nabídku a domluvili se s vámi na výrobě.</p>
+      <h2>Právní základ</h2>
+      <ul>
+        <li>Čl. 6 odst. 1 písm. b) GDPR: kroky před uzavřením smlouvy, které děláme na vaši žádost.</li>
+        <li>Čl. 6 odst. 1 písm. f) GDPR: náš oprávněný zájem odpovědět na poptávku, kterou posíláte jménem firmy.</li>
+      </ul>
+      <p>Povinná pole potřebujeme, abychom poptávku mohli vyřídit. Bez nich ji nemůžeme zpracovat.</p>
+      <h2>Kde údaje ukládáme</h2>
+      <p>Poptávka i přiložené soubory odcházejí e-mailem na {firm.email}. Web je po odeslání neukládá.</p>
+      <h2>Doba uchování</h2>
+      <p>Údaje uchováváme <mark>[DOPLNIT: doba uchování poptávek, které nevedly ke smlouvě]</mark>. Pokud poptávka povede ke smlouvě, uchováváme údaje po dobu <mark>[DOPLNIT: doba podle smlouvy a účetních a daňových předpisů]</mark>.</p>
+      <h2>Příjemci</h2>
+      <p>Údaje mohou zpracovávat dodavatelé provozu webu a e-mailu: <mark>[DOPLNIT: poskytovatel hostingu, poskytovatel e-mailu]</mark>. Předávání mimo EU a EHP: <mark>[DOPLNIT]</mark>.</p>
+      <h2>Automatizované rozhodování</h2>
+      <p>Automatizované rozhodování ani profilování nepoužíváme.</p>
+      <h2>Vaše práva</h2>
+      <p>Máte právo na přístup k údajům, na opravu nepřesných údajů, na výmaz, na omezení zpracování, na přenositelnost údajů a vznést námitku proti zpracování založenému na oprávněném zájmu. Můžete podat stížnost u Úřadu pro ochranu osobních údajů (<a class="link" href="https://www.uoou.gov.cz/" rel="noopener">www.uoou.gov.cz</a>). Svá práva uplatníte na <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a> nebo na adrese správce.</p>
+      <p class="gd__eff">Účinnost od: <mark>[DOPLNIT]</mark></p>
+    </div>
+  </div>
+</Base>
+<style>
+  .gd { padding-bottom: var(--section); }
+  .gd__body { max-width: 860px; margin-left: 0; }
+  .gd__body h2 { font-size: 2rem; margin: 40px 0 12px; }
+  .gd__body ul { list-style: disc; padding-left: 1.2em; margin-bottom: 1em; }
+  .gd__body li { margin-bottom: 6px; }
+  mark { background: #ffe1bf; color: var(--text); padding: 0 3px; }
+</style>

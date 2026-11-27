@@ -1,0 +1,79 @@
+---
+/**
+ * Frézování: posun stránky vede frézu po dráze: najetí rampou, kapsa s ostrůvkem, kontura, díry.
+ * Plná verze: Three.js (jen pod html.motion). Jinak půdorys v SVG, bez JS fotka.
+ */
+import SceneShell, { type Step } from './SceneShell.astro';
+import { BLOCK, POCKET, BOSS_R, HOLES, DRILL_R, CUTTER_R, planPolyline } from '../../scripts/machining/milling-model';
+
+interface Props {
+  title?: string;
+  lead?: string;
+  steps?: Step[];
+  cta?: { href: string; label: string };
+  id?: string;
+}
+const {
+  title = 'Frézování',
+  lead = 'Frézujeme vertikálně i horizontálně na 3 frézkách: FV32, FN22 a FHU17. Děláme hřídele, drážky, šestihrany, matice a šrouby s různými typy závitů. Výklopný stůl na FN22 přidává víceúhlové součástky.',
+  steps = [{ title: 'Najetí' }, { title: 'Kapsa' }, { title: 'Díry' }],
+  cta,
+  id = 'frezovani',
+} = Astro.props;
+
+// půdorys, měřítko 4 px/mm, střed bloku uprostřed
+const S = 4, CX = 300, CZ = 230;
+const X = (x: number) => +(CX + x * S).toFixed(1);
+const Z = (z: number) => +(CZ + z * S).toFixed(1);
+const pl = planPolyline();
+const fin = pl.filter((q) => q.cut && q.tool === 0).map((q, i) => `${i ? 'L' : 'M'}${X(q.x)} ${Z(q.z)}`).join('');
+const rr = (hx: number, hz: number, r: number) =>
+  `M${X(-hx + r)} ${Z(-hz)}H${X(hx - r)}A${r * S} ${r * S} 0 0 1 ${X(hx)} ${Z(-hz + r)}V${Z(hz - r)}A${r * S} ${r * S} 0 0 1 ${X(hx - r)} ${Z(hz)}H${X(-hx + r)}A${r * S} ${r * S} 0 0 1 ${X(-hx)} ${Z(hz - r)}V${Z(-hz + r)}A${r * S} ${r * S} 0 0 1 ${X(-hx + r)} ${Z(-hz)}Z`;
+const description =
+  'Animace ukazuje frézování kapsy s kruhovým ostrůvkem do hliníkového bloku upnutého ve svěráku: fréza najede rampou do hloubky, vyčistí kapsu řádky, dočistí stěnu kapsy a ostrůvek konturou a nakonec se vyvrtají čtyři díry. Jde o schéma, rozměry nejsou skutečné.';
+---
+<SceneShell
+  name="milling"
+  id={id}
+  title={title}
+  lead={lead}
+  steps={steps}
+  cta={cta}
+  description={description}
+  photo={{ src: 'gallery/frezovani-ulozeni-pro-montaz-ventilu-2.jpg', alt: 'Frézované uložení pro montáž ventilu upnuté ve svěráku, kolem leží třísky', caption: 'Frézování uložení pro montáž ventilu' }}
+>
+  <svg slot="svg" class="ms-svg ms-svg--milling" viewBox="40 0 520 460" role="img" aria-label="Schéma: půdorys bloku, fréza čistí kapsu a vrták dělá díry" data-milling-svg>
+    <defs>
+      <pattern id={`${id}-hatch`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="9" class="ms-hatch" />
+      </pattern>
+      <clipPath id={`${id}-clip`}><path d={rr(POCKET.hx, POCKET.hz, POCKET.rc)} /></clipPath>
+    </defs>
+    <rect class="m-block" x={X(-BLOCK.hx)} y={Z(-BLOCK.hz)} width={2 * BLOCK.hx * S} height={2 * BLOCK.hz * S} fill={`url(#${id}-hatch)`} />
+    <!-- vyfrézovaná plocha: dráha středu nástroje se šířkou průměru frézy -->
+    <path class="m-swept" d={fin} stroke-width={2 * CUTTER_R * S} clip-path={`url(#${id}-clip)`} data-m-swept />
+    <path class="m-target" d={rr(POCKET.hx, POCKET.hz, POCKET.rc)} />
+    <circle class="m-boss" cx={X(0)} cy={Z(0)} r={BOSS_R * S} fill={`url(#${id}-hatch)`} />
+    {HOLES.map(([x, z], i) => <circle class="m-hole" cx={X(x)} cy={Z(z)} r={DRILL_R * S} data-m-hole={i} />)}
+    <line class="ms-axis" x1={X(-BLOCK.hx - 10)} y1={Z(0)} x2={X(BLOCK.hx + 10)} y2={Z(0)} />
+    <line class="ms-axis" x1={X(0)} y1={Z(-BLOCK.hz - 10)} x2={X(0)} y2={Z(BLOCK.hz + 10)} />
+    <g data-m-tool transform={`translate(${X(HOLES[3][0])} ${Z(HOLES[3][1])})`}>
+      <circle class="m-tool" r={CUTTER_R * S} data-m-toolc />
+      <g data-m-rot>
+        <path class="m-teeth" d={`M0 ${-CUTTER_R * S}V${-CUTTER_R * S + 6}M${CUTTER_R * S} 0H${CUTTER_R * S - 6}M0 ${CUTTER_R * S}V${CUTTER_R * S - 6}M${-CUTTER_R * S} 0H${-CUTTER_R * S + 6}`} />
+        <path class="m-edge" d={`M0 ${-CUTTER_R * S}A${CUTTER_R * S} ${CUTTER_R * S} 0 0 1 ${CUTTER_R * S * 0.5} ${-CUTTER_R * S * 0.866}`} />
+      </g>
+    </g>
+  </svg>
+</SceneShell>
+
+<style is:global>
+  .ms-svg--milling .m-block { stroke: var(--on-ink); stroke-width: 2; }
+  .ms-svg--milling .m-swept { fill: none; stroke: #0a0c0d; stroke-linecap: round; stroke-linejoin: round; vector-effect: none !important; }
+  .ms-svg--milling .m-target { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+  .ms-svg--milling .m-boss { stroke: var(--on-ink); stroke-width: 1.6; }
+  .ms-svg--milling .m-hole { fill: #0a0c0d; stroke: var(--on-ink); stroke-width: 1.4; }
+  .ms-svg--milling .m-tool { fill: rgba(16, 18, 20, .35); stroke: var(--on-ink); stroke-width: 1.6; }
+  .ms-svg--milling .m-teeth { stroke: var(--on-ink); stroke-width: 1.4; fill: none; }
+  .ms-svg--milling .m-edge { stroke: var(--cut); stroke-width: 3; fill: none; }
+</style>

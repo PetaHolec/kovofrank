@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { firm, u } from '../lib/site';
+const maps = 'https://mapy.cz/zakladni?q=%C4%8Cernovick%C3%A1%20619%2F13%2C%20617%2000%20Brno';
+---
+<Base
+  title="Kontakt: Černovická 619/13, Brno | Kovovýroba Jiří Frank"
+  description="Kovovýroba Jiří Frank, Černovická 619/13, Brno. Telefon 602 536 359, e-mail info@kovofrank.cz. Po–Pá 7:00–14:00."
+>
+  <PageHead title="Kontakt" lead="Volejte v pracovní době. Mimo ni napište e-mail. Výkres pošlete přes poptávkový formulář nebo e-mailem." />
+  <section class="section kt" aria-label="Kontaktní údaje">
+    <div class="wrap kt__in">
+      <div class="kt__big">
+        <a class="num" href={firm.phoneHref}>{firm.phone}</a>
+        <a href={`mailto:${firm.email}`}>{firm.email}</a>
+        <p class="muted">{firm.hours}</p>
+        <div class="kt__btns">
+          <a class="btn btn--cut" href={u('/poptavka')}>Nezávazně poptat výrobu</a>
+          <a class="btn btn--line" href={firm.phoneHref}>Zavolat na <span class="num">{firm.phone}</span></a>
+        </div>
+      </div>
+      <dl class="kt__data">
+        <div><dt>Adresa</dt><dd>{firm.legal}<br>{firm.street}<br>{firm.zip} {firm.city} – {firm.district}<br><a class="link" href={maps} rel="noopener">Otevřít adresu v mapách</a></dd></div>
+        <div><dt>Fakturační údaje</dt><dd>IČ <span class="num">163 22 665</span><br>DIČ <span class="num">{firm.dic}</span></dd></div>
+        <div><dt>Rejstřík</dt><dd>Zápis v živnostenském rejstříku Magistrátu města Brna od roku 1992.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kt { padding-top: 0; }
+  .kt__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+  .kt__big > a { display: block; width: fit-content; font: 800 clamp(2.6rem, 6vw, 6rem)/1.1 var(--display); text-decoration: none; overflow-wrap: anywhere; }
+  .kt__big > a.num { font-family: var(--num); font-weight: 400; }
+  .kt__big > a:hover { color: var(--cut); }
+  .kt__big .muted { margin-top: 12px; }
+  .kt__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .kt__data { margin: 0; border-top: 1px solid var(--ink-3); }
+  .kt__data div { padding: 18px 0; border-bottom: 1px solid var(--ink-3); }
+  .kt__data dt { color: var(--muted); margin-bottom: 4px; }
+  .kt__data dd { margin: 0; font-size: 1.1rem; }
+  @media (max-width: 860px) { .kt__in { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,91 @@
+---
+/**
+ * Společný obal obráběcích scén: odkaz „Přeskočit animaci“, sticky stopa, text kroků (HTML),
+ * fotka bez JS, SVG alternativa (slot "svg"), místo pro canvas a překryv.
+ */
+import Photo from '../Photo.astro';
+import './machining.css';
+
+export interface Step { title: string; text?: string }
+interface Props {
+  name: 'turning' | 'milling' | 'prototype';
+  id: string;
+  title: string;
+  lead?: string;
+  steps: Step[];
+  description: string;
+  photo: { src: string; alt: string; caption?: string };
+  cta?: { href: string; label: string };
+  paper?: boolean;
+  track?: string;
+  note?: string;
+}
+const { name, id, title, lead, steps, description, photo, cta, paper = false, track, note } = Astro.props;
+---
+<script is:inline>
+  // Brána pro pohyb: rozhodne se před vykreslením scény, aby nebyl posun rozvržení.
+  // Doporučení: přesunout do <head> v Base.astro (pak tu nic nedělá).
+  (function () {
+    var d = document.documentElement;
+    if (d.classList.contains('motion') || d.classList.contains('no-motion')) return;
+    var q = function (m) { return window.matchMedia(m).matches; };
+    var s = location.search;
+    var ok = q('(min-width: 1024px)') && q('(min-height: 700px)') && q('(pointer: fine)') &&
+      !q('(prefers-reduced-motion: reduce)') && !(navigator.connection && navigator.connection.saveData) &&
+      !(navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+    if (ok) {
+      try {
+        var c = document.createElement('canvas'), g = c.getContext('webgl2');
+        ok = !!g;
+        if (g) {
+          var e = g.getExtension('WEBGL_debug_renderer_info');
+          var r = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : '';
+          if (/swiftshader|llvmpipe|software/i.test(r)) ok = false;
+          var l = g.getExtension('WEBGL_lose_context');
+          if (l) l.loseContext();
+        }
+      } catch (err) { ok = false; }
+    }
+    if (/[?&]machining=webgl/.test(s)) ok = true;
+    if (/[?&]machining=svg/.test(s)) ok = false;
+    d.classList.add(ok ? 'motion' : 'no-motion');
+  })();
+</script>
+<a class="ms-skip" href={`#${id}-konec`}>Přeskočit animaci</a>
+<section class:list={['ms', `ms--${name}`, { 'ms--paper': paper }]} id={id} data-machining={name} data-step="0" aria-labelledby={`${id}-h`} style={track ? `--track: ${track}` : undefined}>
+  <div class="ms__track" data-track>
+    <div class="ms__stage" data-stage>
+      <div class="ms__gl" data-gl aria-hidden="true"></div>
+      <svg class="ms__overlay" data-overlay aria-hidden="true" focusable="false"></svg>
+      <div class="ms__text">
+        <h2 id={`${id}-h`}>{title}</h2>
+        {lead && <p class="ms__lead">{lead}</p>}
+        <div class="ms__ticks" aria-hidden="true">{steps.map(() => <i />)}</div>
+        <ol class="ms__steps">
+          {steps.map((s, i) => (
+            <li data-step={i} class:list={{ 'is-on': i === 0 }}>
+              {s.title}
+              {s.text && <p>{s.text}</p>}
+            </li>
+          ))}
+        </ol>
+        <p class="ms__readout" aria-hidden="true"><span class="ms__badge">schéma</span><span data-readout></span></p>
+        <p class="sr-only">{description}</p>
+        {note && <p class="ms__note">{note}</p>}
+        {cta && <p class="ms__cta"><a class="btn btn--line" href={cta.href}>{cta.label}</a></p>}
+      </div>
+      <div class="ms__media">
+        <figure class="ms__photo">
+          <Photo src={photo.src} alt={photo.alt} sizes="(max-width: 860px) 100vw, 58vw" />
+          {photo.caption && <figcaption>{photo.caption}</figcaption>}
+        </figure>
+        <div class="ms__alt"><slot name="svg" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+<span class="ms-end" id={`${id}-konec`} tabindex="-1"></span>
+<script>
+  import { boot } from '../../scripts/machining/shared';
+  boot();
+</script>

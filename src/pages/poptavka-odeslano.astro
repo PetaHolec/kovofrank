@@ -1,0 +1,20 @@
+---
+// Cíl přesměrování 303 z /api/poptavka.php (odeslání bez JavaScriptu) po přijetí zprávy poštovním přenosem.
+import Base from '../layouts/Base.astro';
+import { firm, u } from '../lib/site';
+---
+<Base title="Poptávku máme | Kovovýroba Jiří Frank" description="Poptávka z formuláře je odeslaná." noindex>
+  <section class="section wrap kf-result">
+    <h1 class="page-title">Poptávku máme.</h1>
+    <p class="lead">Přečteme ji a ozveme se vám na uvedený e-mail nebo telefon. Pokud potřebujete něco doplnit, napište na <a class="link" href={`mailto:${firm.email}`}>{firm.email}</a>.</p>
+    <div class="kf-result__actions">
+      <a class="btn btn--cut" href={u('/poptavka')}>Odeslat další poptávku</a>
+      <a class="btn btn--line" href={u('/')}>Přejít na úvodní stránku</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kf-result .lead { margin-top: clamp(24px, 3vw, 40px); }
+  .kf-result__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(32px, 4vw, 56px); }
+</style>

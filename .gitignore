@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-pages
+.astro
+.DS_Store
+public/api/config.php
+handoff-*.md
+.claude/

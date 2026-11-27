@@ -1,0 +1,82 @@
+---
+/* Pracovní rozsahy strojů ve stejném měřítku. Jen ověřené hodnoty z docs/fakta.md.
+   Soustruhy: max. průměr × točná délka. FV32: rozměr obrobku 370 × 170 × 320 mm v izometrii. */
+interface Props { onPaper?: boolean }
+const { onPaper = false } = Astro.props;
+const s = 0.62; // px na mm
+const sv = { l: 750 * s, d: 380 * s };
+const mn = { l: 300 * s, d: 90 * s };
+// izometrie kvádru 370 × 170 × 320
+const c30 = Math.cos(Math.PI / 6), s30 = 0.5;
+const bx = 370 * s, by = 170 * s, bz = 320 * s;
+const iso = (x: number, y: number, z: number) => [ (x - y) * c30, (x + y) * s30 - z ];
+const P = (x: number, y: number, z: number) => iso(x, y, z).map((v) => v.toFixed(1)).join(' ');
+const ox = 0, oy = 0;
+---
+<figure class:list={['env', { 'env--paper': onPaper }]} data-env>
+  <svg viewBox="-40 -40 1160 380" role="img" aria-labelledby="env-t env-d">
+    <title id="env-t">Pracovní rozsahy strojů ve stejném měřítku</title>
+    <desc id="env-d">Soustruh SV18RA: průměr 380 mm, točná délka 750 mm. Soustruh MN80A: průměr 90 mm, točná délka 300 mm. Frézka FV32: obrobek 370 × 170 × 320 mm.</desc>
+
+    <!-- SV18RA -->
+    <g transform="translate(0 60)">
+      <path class="axis" d={`M -16 ${sv.d / 2} H ${sv.l + 16}`} />
+      <rect class="env__body draw" x="0" y="0" width={sv.l} height={sv.d} pathLength="1" />
+      <g class="env__dim">
+        <path class="draw" pathLength="1" d={`M 0 ${sv.d + 8} V ${sv.d + 34} M ${sv.l} ${sv.d + 8} V ${sv.d + 34} M 0 ${sv.d + 26} H ${sv.l}`} />
+        <path class="env__arrow" d={`M 0 ${sv.d + 26} l 9 -3 v 6 z M ${sv.l} ${sv.d + 26} l -9 -3 v 6 z`} />
+        <text class="num" x={sv.l / 2} y={sv.d + 20} text-anchor="middle">750</text>
+        <text class="num" x={sv.l - 10} y={sv.d / 2 - 8} text-anchor="end">Ø380</text>
+      </g>
+      <text class="env__name" x="0" y="-14">SV18RA</text>
+    </g>
+
+    <!-- MN80A -->
+    <g transform={`translate(0 ${60 + sv.d / 2 - mn.d / 2})`} class="env__inner">
+      <rect class="env__body env__body--b draw" x="0" y="0" width={mn.l} height={mn.d} pathLength="1" />
+      <text class="num" x={mn.l / 2} y={mn.d / 2 + 6} text-anchor="middle">MN80A  300 × Ø90</text>
+    </g>
+
+    <!-- FV32 izometricky -->
+    <g transform="translate(870 200)">
+      <path class="env__body draw" pathLength="1"
+        d={`M ${P(0,0,0)} L ${P(bx,0,0)} L ${P(bx,by,0)} L ${P(0,by,0)} Z M ${P(0,0,bz)} L ${P(bx,0,bz)} L ${P(bx,by,bz)} L ${P(0,by,bz)} Z M ${P(0,0,0)} L ${P(0,0,bz)} M ${P(bx,0,0)} L ${P(bx,0,bz)} M ${P(bx,by,0)} L ${P(bx,by,bz)} M ${P(0,by,0)} L ${P(0,by,bz)}`} />
+      <text class="num" x={iso(bx / 2, 0, 0)[0] + 14} y={iso(bx / 2, 0, 0)[1] + 26}>370</text>
+      <text class="num" x={iso(bx, by / 2, 0)[0] + 10} y={iso(bx, by / 2, 0)[1] + 22}>170</text>
+      <text class="num" x={iso(0, by, bz / 2)[0] - 14} y={iso(0, by, bz / 2)[1]} text-anchor="end">320</text>
+      <text class="env__name" x={iso(0, 0, bz)[0] - 40} y={iso(0, 0, bz)[1] - 70}>FV32</text>
+    </g>
+  </svg>
+  <figcaption class="caption">Pracovní rozsahy ve stejném měřítku, rozměry v mm. FN22 a FHU17 rozměrový údaj v podkladech nemají.</figcaption>
+</figure>
+
+<script>
+  const env = document.querySelector('[data-env]');
+  if (env && 'IntersectionObserver' in window) {
+    env.classList.add('is-waiting');
+    const io = new IntersectionObserver((e) => {
+      if (e.some((x) => x.isIntersecting)) { env.classList.remove('is-waiting'); io.disconnect(); }
+    }, { threshold: 0.4 });
+    io.observe(env);
+  }
+</script>
+
+<style>
+  .env svg { width: 100%; height: auto; overflow: visible; }
+  .env__body { fill: rgb(112 119 125 / .12); stroke: var(--on-ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .env__body--b { fill: rgb(242 140 40 / .16); stroke: var(--cut); }
+  .env__dim path { fill: none; stroke: var(--steel); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .env__arrow { fill: var(--steel) !important; stroke: none !important; }
+  .env text { fill: var(--on-ink); font-size: 17px; }
+  .env .env__name { font: 800 28px var(--display); }
+  .env--paper .env__body { stroke: var(--text); fill: rgb(26 29 32 / .05); }
+  .env--paper text { fill: var(--text); }
+  .env--paper .env__body--b { fill: rgb(242 140 40 / .25); stroke: var(--cut-text); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease); }
+    .is-waiting .draw { stroke-dashoffset: 1; }
+    .env text, .env__arrow { transition: opacity .3s linear .9s; }
+    .is-waiting text, .is-waiting .env__arrow { opacity: 0; }
+  }
+</style>
